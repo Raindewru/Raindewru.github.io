@@ -179,6 +179,11 @@
     }
 
     async ensureAuthorized(callback) {
+      // 暂时关闭授权码：不弹窗，直接进入测评。恢复时删除下面三行，并取消注释原逻辑。
+      this.grantSession();
+      this.handleAuthorized(callback);
+      return true;
+      /*
       const hasConfig = Boolean(this.state.config);
       const authRequired = this.options.useServerValidation
         ? !(hasConfig && this.state.config.auth_required === 0)
@@ -200,6 +205,7 @@
       }
       this.openModal(callback);
       return false;
+      */
     }
 
     handleAuthorized(callback) {
