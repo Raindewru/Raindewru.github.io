@@ -1,4 +1,1088 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#eaf3f2"><title>旅途总览 | Travel Notes</title><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f8f7;color:#203c3c;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;line-height:1.7}a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 24px}.top{display:flex;align-items:center;justify-content:space-between;padding-top:28px;padding-bottom:28px}.brand{font-size:.9rem;letter-spacing:.16em;font-weight:800}.home{text-decoration:none;font-size:.95rem;color:#56716f}.hero{padding:65px 0 70px}.eyebrow{color:#558b7d;letter-spacing:.18em;font-weight:700;font-size:.85rem}.hero h1{font-size:clamp(2.8rem,7vw,5.4rem);line-height:1.14;letter-spacing:-.05em;margin:16px 0 20px}.hero h1 span{color:#649c8d}.hero p{font-size:1.1rem;color:#66807c;max-width:550px;margin:0}.section-heading{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid #d9e7e3;padding-bottom:17px;margin-bottom:24px}.section-heading h2{font-size:1.35rem;margin:0}.section-heading span{color:#829b95;font-size:.9rem}.trip{display:grid;grid-template-columns:1fr 1fr;background:white;border-radius:24px;overflow:hidden;text-decoration:none;box-shadow:0 14px 45px #24463b0c;transition:transform .2s,box-shadow .2s}.trip:hover{transform:translateY(-4px);box-shadow:0 18px 48px #24463b19}.art{min-height:310px;background:linear-gradient(160deg,#b4d9db 0%,#d7e9de 60%,#e9f2e6 100%);position:relative;overflow:hidden}.sun{position:absolute;width:88px;height:88px;background:#fff9df;border-radius:50%;top:40px;right:65px;opacity:.9}.mountain{position:absolute;bottom:-10%;width:115%;height:72%;left:-18%;background:#82ad9f;clip-path:polygon(0 100%,30% 25%,51% 68%,70% 10%,100% 100%)}.mountain.back{background:#a5c8be;bottom:17%;left:8%;height:60%}.snow{position:absolute;bottom:0;left:0;right:0;height:17%;background:#deece4}.art-label{position:absolute;left:26px;top:24px;letter-spacing:.18em;color:#426a62;font-size:.8rem;font-weight:800}.info{padding:42px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.tag{background:#edf5f1;color:#4d8b78;font-size:.85rem;font-weight:700;padding:5px 12px;border-radius:99px}.info h3{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.3;margin:18px 0 12px}.info p{color:#6b817c;margin:0 0 22px}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}.meta span{border:1px solid #e2ece7;border-radius:99px;padding:5px 11px;color:#69847b;font-size:.85rem}.button{display:inline-block;padding:10px 19px;border-radius:10px;background:#2f7563;color:white;font-weight:700}.note{color:#849993;font-size:.9rem;margin:20px 0 80px}footer{border-top:1px solid #dce9e5;padding:26px 0;color:#8aa09a;font-size:.85rem}@media(max-width:680px){.hero{padding:38px 0 48px}.trip{grid-template-columns:1fr}.art{min-height:210px}.info{padding:27px}.top{padding-top:20px;padding-bottom:20px}.note{margin-bottom:55px}}
-</style></head><body><div class="wrap"><header class="top"><div class="brand">TRAVEL NOTES / 旅行记录</div><a class="home" href="../index.html">返回首页</a></header><main><section class="hero"><div class="eyebrow">COLLECTING LITTLE JOURNEYS</div><h1>把日子，<br><span>过成旅途。</span></h1><p>从一个目的地开始，记录想去的地方、沿途的风景和每一次出发。</p></section><section><div class="section-heading"><h2>旅行计划</h2><span>1 个旅程</span></div><a class="trip" href="2027-new-year/index.html"><div class="art" aria-hidden="true"><div class="art-label">SHAANXI · WINTER</div><div class="sun"></div><div class="mountain back"></div><div class="mountain"></div><div class="snow"></div></div><div class="info"><span class="tag">2027 元旦旅游</span><h3>秦岭雪景与<br>关中慢行</h3><p>从杨陵南出发，走进眉县、太白山与鳌山，再一路向东，去西安看一场夜色。</p><div class="meta"><span>2026.12.31 — 2027.01.05</span><span>宝鸡 · 西安</span><span>自驾</span></div><span class="button">查看行程</span></div></a><p class="note">行程为计划草案，实际安排请以出行前信息为准。</p></section></main><footer>TRAVEL NOTES · 记录下一次出发</footer></div></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f9f7" />
+  <title>旅途手账 | Travel Notes</title>
+  <link rel="stylesheet" href="assets/theme.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <style>
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .nav-links a:hover { color: var(--sage); }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 38px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      color: var(--sage);
+      letter-spacing: 0.18em;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.2vw, 3.8rem);
+      line-height: 1.14;
+      letter-spacing: -0.04em;
+      margin: 12px 0 14px;
+    }
+    .hero h1 span { color: var(--sage); }
+    .hero p {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      max-width: 560px;
+      margin: 0;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-pill strong { color: var(--ink); margin-right: 3px; }
+
+    /* Map Section */
+    .section { padding-top: 38px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .section-head h2 {
+      font-size: 1.35rem;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .pill-btn.active {
+      background: var(--sage);
+      color: #ffffff;
+      border-color: var(--sage);
+    }
+
+    .map-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .map-stage {
+      position: relative;
+      background: #f8fbf9;
+      border: 1px solid #e6efe9;
+      border-radius: var(--radius-md);
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .map-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px 0;
+      z-index: 2;
+    }
+    .map-crumb {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    #china-map {
+      width: 100%;
+      flex: 1;
+      min-height: 420px;
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 10px 14px;
+      border-top: 1px solid #e9f1ec;
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.78);
+    }
+    .map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    /* Right City Preview Card */
+    .city-preview {
+      background: #fcfdfc;
+      border: 1px solid #e6efe9;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .city-art {
+      height: 150px;
+      border-radius: 12px;
+      background: linear-gradient(155deg, #c2e5e8 0%, #dcf0e4 60%, #f5f3df 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 14px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .city-art .sun {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #fffbeb;
+      top: 18px;
+      right: 24px;
+      opacity: 0.92;
+    }
+    .city-art .mtn {
+      position: absolute;
+      bottom: -8%;
+      left: -10%;
+      width: 120%;
+      height: 62%;
+      background: rgba(114, 166, 148, 0.45);
+      clip-path: polygon(0 100%, 28% 28%, 52% 68%, 74% 14%, 100% 100%);
+    }
+    .city-meta-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+      font-weight: 600;
+    }
+    .city-preview h3 {
+      margin: 6px 0 6px;
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+    .city-preview p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .tag-chip {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    /* Archive Search & Cards */
+    .archive-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 13px;
+      color: var(--ink);
+      min-width: 210px;
+    }
+    .search-input:focus { outline: none; border-color: var(--sage); }
+
+    .trips-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .trip-card {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .trip-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .trip-art {
+      min-height: 250px;
+      position: relative;
+      overflow: hidden;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .trip-art .sun {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: #fffbeb;
+      border-radius: 50%;
+      top: 32px;
+      right: 48px;
+      opacity: 0.9;
+    }
+    .trip-art .mtn-back {
+      position: absolute;
+      bottom: 14%;
+      left: 6%;
+      width: 112%;
+      height: 58%;
+      background: #a5c9be;
+      clip-path: polygon(0 100%, 30% 25%, 51% 68%, 70% 10%, 100% 100%);
+    }
+    .trip-art .mtn-front {
+      position: absolute;
+      bottom: -8%;
+      left: -14%;
+      width: 115%;
+      height: 68%;
+      background: #7eab9c;
+      clip-path: polygon(0 100%, 28% 30%, 50% 66%, 72% 16%, 100% 100%);
+    }
+    .trip-art .snow {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 15%;
+      background: #deede5;
+    }
+    .trip-region {
+      position: relative;
+      z-index: 2;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      font-weight: 800;
+      color: #365c53;
+    }
+    .trip-body {
+      padding: 32px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .trip-body h3 {
+      font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+      line-height: 1.3;
+      margin: 12px 0 8px;
+    }
+    .trip-body p {
+      color: var(--ink-muted);
+      font-size: 14.5px;
+      margin: 0 0 18px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .meta-row span {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 999px;
+      padding: 4px 11px;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Wishlist Grid */
+    .wish-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .wish-card {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .wish-card:hover {
+      border-style: solid;
+      border-color: var(--amber);
+      background: #fffdf8;
+      transform: translateY(-2px);
+    }
+    .wish-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .wish-card h4 { margin: 0; font-size: 15px; }
+    .wish-card p { margin: 0; font-size: 13px; color: var(--ink-muted); }
+
+    @media (max-width: 920px) {
+      .map-shell { grid-template-columns: 1fr; }
+      .trip-card { grid-template-columns: 1fr; }
+      .trip-art { min-height: 190px; }
+      .trip-body { padding: 24px; }
+      .wish-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .wish-grid { grid-template-columns: 1fr; }
+      .hero { padding: 28px 0 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top Independent Header -->
+    <header class="site-nav">
+      <a class="brand" href="index.html">
+        <span class="brand-dot"></span>
+        <span>TRAVEL NOTES / 旅途手账</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#map-section">足迹地图</a>
+        <a href="#archive-section">旅途档案</a>
+        <a href="#wishlist-section">愿望清单</a>
+        <div class="trip-switcher">
+          <select id="quick-trip-select" class="trip-select" aria-label="快速跳转旅程"></select>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div>
+          <div class="eyebrow">COLLECTING LITTLE JOURNEYS</div>
+          <h1>把日子，<br /><span>过成旅途。</span></h1>
+          <p>以地级市为单位点亮全国版图。出发前做好行前规划，归来后沉淀照片与复盘，每一段路都值得被认真收藏。</p>
+        </div>
+        <div class="stats-row" id="stats-row"></div>
+      </section>
+
+      <!-- City-Level Footprint Map -->
+      <section class="section" id="map-section">
+        <div class="section-head">
+          <div>
+            <h2>全国城市点亮地图</h2>
+            <p>全国视角直接高亮去过/计划中的地级市区域；点击任意省份会放大居中并虚化周边，仍可直接点选相邻区域</p>
+          </div>
+          <div class="filter-pills">
+            <button class="pill-btn active" data-status="all" onclick="setMapFilter('all', this)">全部城市</button>
+            <button class="pill-btn" data-status="visited" onclick="setMapFilter('visited', this)">● 已点亮</button>
+            <button class="pill-btn" data-status="planned" onclick="setMapFilter('planned', this)">◎ 计划中</button>
+            <button class="pill-btn" data-status="wishlist" onclick="setMapFilter('wishlist', this)">○ 待点亮</button>
+          </div>
+        </div>
+
+        <div class="map-shell">
+          <div class="map-stage">
+            <div class="map-toolbar">
+              <span class="map-crumb" id="map-crumb">全国视角 · 已点亮省内按地级市划分</span>
+              <button class="btn btn-ghost" id="btn-back-china" style="display:none;padding:5px 12px;font-size:12px;" onclick="backToChina()">← 回到全国视角</button>
+            </div>
+            <div id="china-map"></div>
+            <div class="map-legend">
+              <span><i class="swatch" style="background:#8ce0b5;border:1px solid #10b981;"></i> 已点亮地级市</span>
+              <span><i class="swatch" style="background:#bae6fd;border:1px solid #0284c7;"></i> 计划中地级市</span>
+              <span><i class="swatch" style="background:#fde68a;border:1px solid #d97706;"></i> 待点亮愿望区</span>
+              <span><i class="swatch" style="background:#edf3ef;border:1px solid #c5d6ce;"></i> 未探索</span>
+            </div>
+          </div>
+
+          <aside class="city-preview" id="city-preview">
+            <div>
+              <div class="city-art" id="city-art">
+                <div class="sun"></div>
+                <div class="mtn"></div>
+                <span class="badge badge-planned" id="cp-badge" style="position:relative;z-index:2;">◎ 计划中</span>
+              </div>
+              <div class="city-meta-line" style="margin-top:14px;">
+                <span id="cp-province">陕西省</span>
+                <span id="cp-date">2026.12.31 — 2027.01.02</span>
+              </div>
+              <h3 id="cp-name">宝鸡 · 眉县</h3>
+              <p id="cp-desc">元旦跨年第一站：县城吃农家暖锅与快充，登太白山天圆地方、泡汤峪温泉、去鳌山滑雪。</p>
+              <div class="tag-row" id="cp-tags"></div>
+            </div>
+            <div id="cp-cta"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Trip Archive -->
+      <section class="section" id="archive-section">
+        <div class="section-head">
+          <div>
+            <h2>旅途档案</h2>
+            <p>每次独立旅程包含「行前规划」与「游后总结」双模式</p>
+          </div>
+          <div class="archive-controls">
+            <input id="trip-search" class="search-input" type="search" placeholder="搜索城市、标题或关键词..." oninput="renderTrips()" />
+            <button class="pill-btn active" data-tfilter="all" onclick="setTripFilter('all', this)">全部</button>
+            <button class="pill-btn" data-tfilter="planned" onclick="setTripFilter('planned', this)">计划中</button>
+            <button class="pill-btn" data-tfilter="visited" onclick="setTripFilter('visited', this)">已点亮</button>
+          </div>
+        </div>
+        <div class="trips-grid" id="trips-grid"></div>
+      </section>
+
+      <!-- Wishlist -->
+      <section class="section" id="wishlist-section">
+        <div class="section-head">
+          <div>
+            <h2>待点亮 · 愿望清单</h2>
+            <p>点击任意卡片可在地图上定位查看，未来随时升级为完整旅程规划</p>
+          </div>
+        </div>
+        <div class="wish-grid" id="wish-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>TRAVEL NOTES · 记录每一次出发与归来</span>
+      <span>静态托管 · 按地级市点亮全国足迹</span>
+    </footer>
+  </div>
+
+  <script src="data/travel-data.js"></script>
+  <script>
+    const DATA = window.TRAVEL_DATA;
+    let mapFilter = "all";
+    let tripFilter = "all";
+    let focusedProvince = null; // null = national view; string = focused province name
+    let chart = null;
+    let baseChinaGeo = null;
+    const provinceGeoCache = {}; // provName -> GeoJSON
+    const provinceCenterCache = {}; // provName -> [lon, lat]
+
+    window.initTravelQuickNav(null, "");
+
+    function renderStats() {
+      const visitedCount = DATA.cities.filter(c => c.status === "visited").length;
+      const plannedCount = DATA.trips.filter(t => t.status === "planned").length;
+      const wishCount = DATA.cities.filter(c => c.status === "wishlist").length;
+      document.getElementById("stats-row").innerHTML = `
+        <div class="stat-pill"><strong>${visitedCount}</strong>座已点亮城市</div>
+        <div class="stat-pill"><strong>${plannedCount}</strong>个计划中旅程</div>
+        <div class="stat-pill"><strong>${wishCount}</strong>处待点亮愿望</div>
+      `;
+    }
+
+    function showCityPreview(city) {
+      if (!city) return;
+      const badge = document.getElementById("cp-badge");
+      if (city.status === "visited") {
+        badge.className = "badge badge-visited";
+        badge.textContent = "● 已点亮";
+      } else if (city.status === "planned") {
+        badge.className = "badge badge-planned";
+        badge.textContent = "◎ 计划中";
+      } else {
+        badge.className = "badge badge-wishlist";
+        badge.textContent = "○ 待点亮";
+      }
+      const artEl = document.getElementById("city-art");
+      if (city.coverImage) {
+        artEl.style.backgroundImage = `linear-gradient(to top, rgba(18,38,33,0.45), transparent 55%), url('${city.coverImage}')`;
+        artEl.style.backgroundSize = "cover";
+        artEl.style.backgroundPosition = "center";
+        artEl.querySelector(".sun").style.display = "none";
+        artEl.querySelector(".mtn").style.display = "none";
+      } else {
+        artEl.style.backgroundImage = "linear-gradient(155deg, #c2e5e8 0%, #dcf0e4 60%, #f5f3df 100%)";
+        artEl.querySelector(".sun").style.display = "block";
+        artEl.querySelector(".mtn").style.display = "block";
+      }
+      document.getElementById("cp-province").textContent = city.province;
+      document.getElementById("cp-date").textContent = city.date;
+      document.getElementById("cp-name").textContent = `${city.name} · ${city.title}`;
+      document.getElementById("cp-desc").textContent = city.desc;
+      document.getElementById("cp-tags").innerHTML = (city.tags || [])
+        .map(t => `<span class="tag-chip">${t}</span>`).join("");
+
+      const cta = document.getElementById("cp-cta");
+      const trip = city.tripId ? DATA.trips.find(t => t.id === city.tripId) : null;
+      if (trip) {
+        cta.innerHTML = `<a class="btn btn-primary" style="width:100%;" href="${trip.url}">${trip.status === "visited" ? "查看游记总结 →" : "查看行前规划与总览 →"}</a>`;
+      } else {
+        cta.innerHTML = `<span class="btn btn-ghost" style="width:100%;cursor:default;color:var(--ink-muted);">尚未制定详细行程（待点亮）</span>`;
+      }
+    }
+
+    function showProvincePreview(provName) {
+      const provCities = DATA.cities.filter(c => c.province === provName);
+      const badge = document.getElementById("cp-badge");
+      document.getElementById("cp-province").textContent = provName;
+
+      if (provCities.length === 0) {
+        badge.className = "badge badge-wishlist";
+        badge.textContent = "未探索";
+        document.getElementById("cp-date").textContent = "暂无记录";
+        document.getElementById("cp-name").textContent = `${provName} · 待解锁`;
+        document.getElementById("cp-desc").textContent = "这个省份还没有留下足迹或规划，以后随时可以把它加入愿望清单或开启一段新旅程。";
+        document.getElementById("cp-tags").innerHTML = "";
+        document.getElementById("cp-cta").innerHTML = `<span class="btn btn-ghost" style="width:100%;cursor:default;color:var(--ink-muted);">暂无关联旅程</span>`;
+        return;
+      }
+
+      const visitedN = provCities.filter(c => c.status === "visited").length;
+      const plannedN = provCities.filter(c => c.status === "planned").length;
+      const wishN = provCities.filter(c => c.status === "wishlist").length;
+
+      badge.className = visitedN > 0 ? "badge badge-visited" : (plannedN > 0 ? "badge badge-planned" : "badge badge-wishlist");
+      badge.textContent = visitedN > 0 ? `● 已点亮 ${visitedN} 城` : (plannedN > 0 ? `◎ 计划中 ${plannedN} 城` : `○ 愿望 ${wishN} 城`);
+
+      const relatedTripIds = [...new Set(provCities.map(c => c.tripId).filter(Boolean))];
+      const relatedTrips = relatedTripIds.map(id => DATA.trips.find(t => t.id === id)).filter(Boolean);
+
+      document.getElementById("cp-date").textContent = relatedTrips.length ? relatedTrips[0].dateRange : provCities[0].date;
+      document.getElementById("cp-name").textContent = `${provName} · 旅途总览`;
+
+      const citySummaryHtml = provCities.map(c => {
+        const dot = c.status === "visited" ? "●" : (c.status === "planned" ? "◎" : "○");
+        return `<div style="padding:7px 10px;border-radius:8px;background:var(--surface-soft);margin-top:6px;font-size:12.5px;"><b>${dot} ${c.name}</b>：${c.title}</div>`;
+      }).join("");
+      document.getElementById("cp-desc").innerHTML = `共关联 ${provCities.length} 个城市节点：${citySummaryHtml}`;
+
+      document.getElementById("cp-tags").innerHTML = relatedTrips.length
+        ? relatedTrips.map(t => `<span class="tag-chip">${t.days} · ${t.transport}</span>`).join("")
+        : (provCities[0].tags || []).map(t => `<span class="tag-chip">${t}</span>`).join("");
+
+      if (relatedTrips.length > 0) {
+        document.getElementById("cp-cta").innerHTML = relatedTrips.map(t =>
+          `<a class="btn btn-primary" style="width:100%;margin-top:6px;" href="${t.url}">${t.status === "visited" ? "查看游记" : "进入规划"}：${t.title} →</a>`
+        ).join("");
+      } else {
+        document.getElementById("cp-cta").innerHTML = `<span class="btn btn-ghost" style="width:100%;cursor:default;color:var(--ink-muted);">当前为愿望清单，尚未制定详细行程</span>`;
+      }
+    }
+
+    function renderTrips() {
+      const q = (document.getElementById("trip-search").value || "").trim().toLowerCase();
+      const list = DATA.trips.filter(t => {
+        const matchStatus = tripFilter === "all" || t.status === tripFilter;
+        const text = `${t.title} ${t.subtitle} ${t.citiesLabel} ${t.summary}`.toLowerCase();
+        const matchQuery = !q || text.includes(q);
+        return matchStatus && matchQuery;
+      });
+
+      const grid = document.getElementById("trips-grid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div style="background:var(--surface);border:1px dashed var(--border-strong);border-radius:var(--radius-md);padding:32px;text-align:center;color:var(--ink-muted);">暂无匹配的旅程记录，试试切换筛选条件或关键词。</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(t => {
+        const badgeCls = t.status === "visited" ? "badge-visited" : "badge-planned";
+        const ctaText = t.status === "visited" ? "查看行程与游记" : "查看行前规划";
+        const artHtml = t.coverImage
+          ? `<div class="trip-art" style="background:linear-gradient(to top,rgba(16,33,29,0.5),transparent 50%),url('${t.coverImage}') center/cover no-repeat;">
+              <span class="trip-region" style="color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.45);">${t.regionTag}</span>
+              <span class="badge ${badgeCls}" style="position:relative;z-index:2;align-self:flex-start;">${t.statusLabel}</span>
+            </div>`
+          : `<div class="trip-art" style="background:${t.coverTheme};">
+              <span class="trip-region">${t.regionTag}</span>
+              <div class="sun"></div>
+              <div class="mtn-back"></div>
+              <div class="mtn-front"></div>
+              <div class="snow"></div>
+              <span class="badge ${badgeCls}" style="position:relative;z-index:2;align-self:flex-start;">${t.statusLabel}</span>
+            </div>`;
+        return `
+          <a class="trip-card" href="${t.url}">
+            ${artHtml}
+            <div class="trip-body">
+              <span style="font-size:12.5px;font-weight:700;color:var(--sage);">${t.subtitle}</span>
+              <h3>${t.title}</h3>
+              <p>${t.summary}</p>
+              <div class="meta-row">
+                <span>${t.dateRange}</span>
+                <span>${t.days}</span>
+                <span>${t.citiesLabel}</span>
+                <span>${t.transport}</span>
+              </div>
+              <span class="btn btn-primary">${ctaText} →</span>
+            </div>
+          </a>
+        `;
+      }).join("");
+    }
+
+    function setTripFilter(status, btn) {
+      tripFilter = status;
+      document.querySelectorAll("[data-tfilter]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderTrips();
+    }
+
+    function renderWishlist() {
+      const wishes = DATA.cities.filter(c => c.status === "wishlist");
+      const grid = document.getElementById("wish-grid");
+      if (wishes.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;background:var(--surface);border:1px dashed var(--border-strong);border-radius:var(--radius-md);padding:24px;text-align:center;color:var(--ink-muted);font-size:13.5px;">暂无待点亮的愿望城市，告诉我你想去的地方随时加上。</div>`;
+        return;
+      }
+      grid.innerHTML = wishes.map(w => `
+        <div class="wish-card" onclick="focusCityOnMap('${w.id}')">
+          <div class="wish-head">
+            <h4>${w.name}</h4>
+            <span class="badge badge-wishlist">${w.province.replace(/省|市|自治区|维吾尔|回族|壮族/g, "")}</span>
+          </div>
+          <p style="font-weight:600;color:var(--ink);margin-bottom:4px;">${w.title}</p>
+          <p>${w.date}</p>
+        </div>
+      `).join("");
+    }
+
+    async function focusCityOnMap(cityId) {
+      const city = DATA.cities.find(c => c.id === cityId);
+      if (!city) return;
+      showCityPreview(city);
+      document.getElementById("map-section").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      await focusProvince(city.province);
+    }
+
+    // Compute bounding box, center, and optimal zoom (~80% viewport) of a GeoJSON feature
+    function getFeatureBoundsInfo(feature) {
+      let minX = 180, maxX = -180, minY = 90, maxY = -90;
+      const walk = coords => {
+        if (typeof coords[0] === "number") {
+          if (coords[0] < minX) minX = coords[0];
+          if (coords[0] > maxX) maxX = coords[0];
+          if (coords[1] < minY) minY = coords[1];
+          if (coords[1] > maxY) maxY = coords[1];
+        } else {
+          coords.forEach(walk);
+        }
+      };
+      if (feature.geometry && feature.geometry.coordinates) walk(feature.geometry.coordinates);
+      const center = [(minX + maxX) / 2, (minY + maxY) / 2];
+      const dLon = Math.max(maxX - minX, 0.6);
+      const dLat = Math.max(maxY - minY, 0.6);
+      // Scale zoom dynamically so the selected province fills ~80% of the map viewport
+      const zoomX = (62 / dLon) * 1.35;
+      const zoomY = (50 / dLat) * 1.35;
+      const zoom = Math.min(18, Math.max(3.2, Math.min(zoomX, zoomY)));
+      return { center, zoom };
+    }
+
+    async function ensureProvinceGeo(provName) {
+      const adcode = DATA.provinceAdcodes[provName];
+      if (!adcode) return null;
+      if (provinceGeoCache[provName]) return provinceGeoCache[provName];
+      try {
+        const res = await fetch(`https://geo.datav.aliyun.com/areas_v3/bound/${adcode}_full.json`);
+        if (!res.ok) return null;
+        const geo = await res.json();
+        provinceGeoCache[provName] = geo;
+        return geo;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function shortProvName(name) {
+      return (name || "")
+        .replace(/维吾尔自治区|回族自治区|壮族自治区|自治区|特别行政区|省|市/g, "");
+    }
+
+    function hasCitiesInProvince(provName) {
+      return DATA.cities.some(c => c.province === provName);
+    }
+
+    // Merge base China GeoJSON with city-level features for provinces with recorded cities OR the currently focused province
+    function registerMergedChinaMap() {
+      const mergedFeatures = [];
+      for (const feat of baseChinaGeo.features) {
+        const provName = feat.properties && feat.properties.name;
+        if (provName && !provinceCenterCache[provName]) {
+          provinceCenterCache[provName] = getFeatureBoundsInfo(feat);
+        }
+        const shouldSplit = provName && (hasCitiesInProvince(provName) || provName === focusedProvince);
+        const subGeo = shouldSplit ? provinceGeoCache[provName] : null;
+        if (subGeo && Array.isArray(subGeo.features) && subGeo.features.length > 0) {
+          for (const cityFeat of subGeo.features) {
+            const cloned = JSON.parse(JSON.stringify(cityFeat));
+            cloned.properties = cloned.properties || {};
+            cloned.properties._parentProv = provName;
+            cloned.properties._isCity = true;
+            mergedFeatures.push(cloned);
+          }
+        } else {
+          const cloned = JSON.parse(JSON.stringify(feat));
+          cloned.properties = cloned.properties || {};
+          cloned.properties._parentProv = provName;
+          cloned.properties._isCity = false;
+          mergedFeatures.push(cloned);
+        }
+      }
+      echarts.registerMap("china-merged", { type: "FeatureCollection", features: mergedFeatures });
+      return mergedFeatures;
+    }
+
+    function findCityConfig(regionName, parentProv) {
+      return DATA.cities.find(c =>
+        c.province === parentProv &&
+        (c.geoCityName === regionName || regionName.includes(c.name.split("·").pop().trim()))
+      );
+    }
+
+    function getProvinceBorderLines(provName) {
+      if (!provName || !baseChinaGeo) return [];
+      const feat = baseChinaGeo.features.find(f => f.properties && f.properties.name === provName);
+      if (!feat || !feat.geometry) return [];
+      const lines = [];
+      const { type, coordinates } = feat.geometry;
+      if (type === "Polygon") {
+        if (coordinates[0]) lines.push({ coords: coordinates[0] });
+      } else if (type === "MultiPolygon") {
+        coordinates.forEach(poly => {
+          if (poly[0]) lines.push({ coords: poly[0] });
+        });
+      }
+      return lines;
+    }
+
+    function buildMapOption(mergedFeatures) {
+      const statusColors = {
+        visited: { area: "#6ee7b7", border: "#059669" },
+        planned: { area: "#7dd3fc", border: "#0284c7" },
+        wishlist: { area: "#fde68a", border: "#d97706" }
+      };
+
+      const regions = [];
+      const areaData = mergedFeatures.map(f => {
+        const name = f.properties.name;
+        const parentProv = f.properties._parentProv;
+        const isCity = !!f.properties._isCity;
+        const matchedCity = isCity ? findCityConfig(name, parentProv) : null;
+        const isDimmed = focusedProvince && parentProv !== focusedProvince;
+
+        let areaColor = isDimmed ? "#f1f5f3" : "#edf3ef";
+        let borderColor = isDimmed ? "#c2d3cb" : "#aec4ba";
+        let borderWidth = isDimmed ? 0.85 : 1.05;
+        let opacity = isDimmed ? 0.78 : 1;
+        let showLabel = (!isCity && name !== "南海诸岛") || (isCity && focusedProvince === parentProv);
+        let labelText = isCity
+          ? name.replace(/自治州|回族|藏族|维吾尔|哈萨克|蒙古|土家族|苗族|白族|地区|市/g, "")
+          : shortProvName(name);
+
+        if (matchedCity && (mapFilter === "all" || matchedCity.status === mapFilter)) {
+          const sc = statusColors[matchedCity.status];
+          areaColor = sc.area;
+          borderColor = sc.border;
+          borderWidth = 1.4;
+          opacity = isDimmed ? 0.8 : 1;
+          showLabel = false; // scatter label shows clean city name
+        }
+
+        const itemStyle = { areaColor, borderColor, borderWidth, opacity };
+        const labelCfg = {
+          show: showLabel,
+          formatter: () => labelText,
+          color: isDimmed ? "#7b948e" : (isCity ? "#35534c" : "#516e67"),
+          fontSize: isCity ? 11 : 10,
+          fontWeight: 600
+        };
+
+        regions.push({ name, itemStyle, label: labelCfg });
+
+        return {
+          name,
+          parentProv,
+          cityObj: matchedCity || null,
+          itemStyle,
+          label: labelCfg,
+          emphasis: {
+            label: { show: true, color: "#172e2b", fontSize: 11, fontWeight: "bold" },
+            itemStyle: {
+              areaColor: matchedCity ? areaColor : "#dcebe3",
+              opacity: 1
+            }
+          }
+        };
+      });
+
+      let visibleCities = DATA.cities.filter(c => mapFilter === "all" || c.status === mapFilter);
+
+      // In national view, cluster nearby cities (< 2.2 deg apart with same status) into one clean pin
+      if (!focusedProvince) {
+        const clustered = [];
+        for (const c of visibleCities) {
+          const near = clustered.find(g =>
+            g.status === c.status &&
+            Math.hypot(g.coords[0] - c.coords[0], g.coords[1] - c.coords[1]) < 2.2
+          );
+          if (near) {
+            near.names.push(c.name.split("·")[0].trim());
+            near.coords = [(near.coords[0] + c.coords[0]) / 2, (near.coords[1] + c.coords[1]) / 2];
+            near.name = [...new Set(near.names)].join(" · ");
+          } else {
+            clustered.push({
+              ...c,
+              names: [c.name.split("·")[0].trim()]
+            });
+          }
+        }
+        visibleCities = clustered;
+      }
+
+      const toScatterItem = c => ({
+        name: c.name,
+        value: [c.coords[0], c.coords[1], c.status],
+        cityObj: c,
+        itemStyle: {
+          opacity: focusedProvince && c.province !== focusedProvince ? 0.35 : 1
+        },
+        label: {
+          show: !focusedProvince || c.province === focusedProvince
+        }
+      });
+
+      const visitedPts = visibleCities.filter(c => c.status === "visited").map(toScatterItem);
+      const plannedPts = visibleCities.filter(c => c.status === "planned").map(toScatterItem);
+      const wishPts = visibleCities.filter(c => c.status === "wishlist").map(toScatterItem);
+
+      const boundsInfo = focusedProvince && provinceCenterCache[focusedProvince];
+      const center = boundsInfo ? boundsInfo.center : [104.5, 36.5];
+      const zoom = boundsInfo ? boundsInfo.zoom : 1.58;
+
+      return {
+        backgroundColor: "transparent",
+        animationDurationUpdate: 550,
+        animationEasingUpdate: "cubicOut",
+        tooltip: {
+          trigger: "item",
+          backgroundColor: "rgba(255,255,255,0.96)",
+          borderColor: "#c6d8d0",
+          borderWidth: 1,
+          textStyle: { color: "#172e2b", fontSize: 12.5 },
+          formatter: params => {
+            if (params.data && params.data.cityObj) {
+              const c = params.data.cityObj;
+              const stText = c.status === "visited" ? "● 已点亮" : (c.status === "planned" ? "◎ 计划中" : "○ 待点亮");
+              return `<b>${c.name}</b>（${c.province}）<br/>${stText} · ${c.date}<br/><span style="color:#58746e;">点击右侧查看详情</span>`;
+            }
+            const prov = params.data && params.data.parentProv ? params.data.parentProv : params.name;
+            return `<b>${params.name}</b>${prov !== params.name ? `（${prov}）` : ""}<br/><span style="color:#58746e;">点击放大并查看该区域</span>`;
+          }
+        },
+        geo: {
+          map: "china-merged",
+          roam: true,
+          zoom,
+          center,
+          regions,
+          itemStyle: {
+            areaColor: "#edf3ef",
+            borderColor: "#c5d6ce",
+            borderWidth: 1
+          }
+        },
+        series: [
+          {
+            name: "区域",
+            type: "map",
+            geoIndex: 0,
+            data: areaData
+          },
+          {
+            name: "已点亮",
+            type: "effectScatter",
+            coordinateSystem: "geo",
+            rippleEffect: { brushType: "stroke", scale: 3.0 },
+            symbolSize: 10,
+            itemStyle: { color: "#059669", borderColor: "#ffffff", borderWidth: 1.5 },
+            label: { show: true, position: "right", formatter: "{b}", color: "#172e2b", fontSize: 11, fontWeight: 700 },
+            data: visitedPts
+          },
+          {
+            name: "计划中",
+            type: "effectScatter",
+            coordinateSystem: "geo",
+            rippleEffect: { brushType: "stroke", scale: 3.4 },
+            symbolSize: 10,
+            itemStyle: { color: "#0284c7", borderColor: "#ffffff", borderWidth: 1.5 },
+            label: { show: true, position: "right", formatter: "{b}", color: "#0369a1", fontSize: 11, fontWeight: 700 },
+            data: plannedPts
+          },
+          {
+            name: "待点亮",
+            type: "scatter",
+            coordinateSystem: "geo",
+            symbolSize: 9,
+            itemStyle: { color: "#fffbeb", borderColor: "#d97706", borderWidth: 2 },
+            label: { show: true, position: "right", formatter: "{b}", color: "#92400e", fontSize: 11 },
+            data: wishPts
+          },
+          {
+            name: "选中省份金边",
+            type: "lines",
+            coordinateSystem: "geo",
+            polyline: true,
+            silent: true,
+            zlevel: 3,
+            lineStyle: {
+              color: "rgba(217, 175, 45, 0.55)",
+              width: 1.4,
+              opacity: 0.7,
+              shadowColor: "rgba(234, 179, 8, 0.22)",
+              shadowBlur: 3
+            },
+            effect: {
+              show: true,
+              period: 5,
+              trailLength: 0.16,
+              symbol: "circle",
+              symbolSize: 3,
+              color: "rgba(253, 224, 71, 0.75)"
+            },
+            data: getProvinceBorderLines(focusedProvince)
+          }
+        ]
+      };
+    }
+
+    function refreshMap() {
+      if (!chart || !baseChinaGeo) return;
+      const merged = registerMergedChinaMap();
+      chart.setOption(buildMapOption(merged), true);
+    }
+
+    async function focusProvince(provName) {
+      if (!provName || !DATA.provinceAdcodes[provName]) return;
+      document.getElementById("map-crumb").textContent = `正在聚焦 ${provName}...`;
+      await ensureProvinceGeo(provName);
+      focusedProvince = provName;
+      document.getElementById("map-crumb").textContent = `${provName} · 已放大居中（可点击周边省份直接切换）`;
+      document.getElementById("btn-back-china").style.display = "inline-flex";
+      refreshMap();
+    }
+
+    function backToChina() {
+      focusedProvince = null;
+      document.getElementById("map-crumb").textContent = "全国视角 · 已点亮省内按地级市划分";
+      document.getElementById("btn-back-china").style.display = "none";
+      refreshMap();
+    }
+
+    function setMapFilter(status, btn) {
+      mapFilter = status;
+      document.querySelectorAll("[data-status]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      refreshMap();
+    }
+
+    async function initMap() {
+      const dom = document.getElementById("china-map");
+      if (typeof echarts === "undefined") {
+        dom.innerHTML = `<div style="padding:40px;text-align:center;color:var(--ink-muted);">ECharts 地图库加载失败，请检查网络后刷新。</div>`;
+        return;
+      }
+      chart = echarts.init(dom);
+      chart.showLoading({ text: "加载全国与地级市边界...", color: "#2b7a63" });
+      try {
+        const res = await fetch("assets/china.json");
+        baseChinaGeo = await res.json();
+
+        // Preload city-level GeoJSONs for provinces that have lit/planned/wishlist cities
+        const activeProvs = [...new Set(DATA.cities.map(c => c.province))];
+        await Promise.allSettled(activeProvs.map(p => ensureProvinceGeo(p)));
+
+        chart.hideLoading();
+        refreshMap();
+
+        chart.on("click", params => {
+          const targetProv = params.data && params.data.parentProv ? params.data.parentProv : params.name;
+          if (params.data && params.data.cityObj) {
+            showCityPreview(params.data.cityObj);
+          } else if (targetProv && DATA.provinceAdcodes[targetProv]) {
+            showProvincePreview(targetProv);
+          }
+          if (targetProv && DATA.provinceAdcodes[targetProv] && targetProv !== focusedProvince) {
+            focusProvince(targetProv);
+          }
+        });
+
+        window.addEventListener("resize", () => chart && chart.resize());
+      } catch (err) {
+        chart.hideLoading();
+        dom.innerHTML = `<div style="padding:40px;text-align:center;color:var(--ink-muted);">本地地图数据加载失败，请通过 HTTP 服务访问。</div>`;
+      }
+    }
+
+    renderStats();
+    renderTrips();
+    renderWishlist();
+    showCityPreview(DATA.cities[0]);
+    initMap();
+  </script>
+</body>
+</html>

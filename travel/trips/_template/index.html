@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f9f7" />
+  <title>旅程标题 | 旅途手账</title>
+  <link rel="stylesheet" href="../../assets/theme.css" />
+  <style>
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 3px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: var(--sage); color: #ffffff; }
+    .trip-hero {
+      background: linear-gradient(135deg, #e5f3ee 0%, #f1f7f4 55%, #fcf6e6 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 32px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .pager-bar { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-nav">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <a class="btn btn-ghost" href="../../index.html" style="padding:7px 13px;">← 返回旅途总览</a>
+        <div class="trip-switcher">
+          <select id="quick-trip-select" class="trip-select" aria-label="快速切换旅程"></select>
+        </div>
+      </div>
+      <div class="mode-switch">
+        <button class="mode-btn active" onclick="switchMode('plan', this)">行前规划（Plan）</button>
+        <button class="mode-btn" onclick="switchMode('journal', this)">游后总结（Journal）</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="trip-hero">
+        <span class="badge badge-planned">◎ 计划中</span>
+        <h1 style="margin:10px 0 8px;">城市名 · 旅程主标题</h1>
+        <p style="margin:0;color:var(--ink-muted);">一句话概括这段旅程的节奏、日期与核心亮点。</p>
+      </section>
+
+      <div id="mode-plan" class="card">
+        <h3>行前规划</h3>
+        <p style="color:var(--ink-muted);">在此填充每日章节安排、交通住宿与应急备选。</p>
+      </div>
+
+      <div id="mode-journal" class="card" style="display:none;">
+        <h3>游后总结</h3>
+        <p style="color:var(--ink-muted);">在此填充旅途评分、精选照片墙与真实复盘。</p>
+      </div>
+
+      <div class="pager-bar" id="trip-pager"></div>
+    </main>
+  </div>
+
+  <script src="../../data/travel-data.js"></script>
+  <script>
+    // 把 "TEMPLATE_ID" 改为 travel-data.js 中对应旅程的 id
+    window.initTravelQuickNav("TEMPLATE_ID", "../../");
+    function switchMode(mode, btn) {
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("mode-plan").style.display = mode === "plan" ? "block" : "none";
+      document.getElementById("mode-journal").style.display = mode === "journal" ? "block" : "none";
+    }
+  </script>
+</body>
+</html>
