@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12.31—1.5 眉县·太白山·鳌山 &amp; 西安夜游自驾规划</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --purple: #7c3aed;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+      color: #fff;
+      padding: 28px 24px;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+    header h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+    header p { color: #dbeafe; font-size: 14px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .pill {
+      background: rgba(255,255,255,0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      backdrop-filter: blur(4px);
+    }
+
+    main { padding: 24px 0 48px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    /* Map */
+    #map {
+      width: 100%;
+      height: 540px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      z-index: 1;
+    }
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .map-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .map-btn:hover { background: #e2e8f0; }
+    .map-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--primary-dark);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+    .day-panel { display: none; }
+    .day-panel.active { display: block; }
+
+    .timeline { border-left: 2px solid #cbd5e1; padding-left: 16px; margin-left: 6px; }
+    .tl-item { position: relative; margin-bottom: 14px; }
+    .tl-item::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: var(--primary);
+      border-radius: 50%;
+      position: absolute;
+      left: -22px;
+      top: 6px;
+    }
+    .tl-time { font-size: 12.5px; font-weight: 700; color: var(--primary); }
+    .tl-title { font-size: 14.5px; font-weight: 700; margin: 2px 0; }
+    .tl-desc { font-size: 13px; color: #475569; }
+    .alt-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .alt-box.warn { background: #fffbeb; border-color: #fde68a; }
+    .alt-box strong { color: #0f172a; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f8fafc; color: var(--primary-dark); font-weight: 700; }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 960px) { .cards-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 860px) { .cards-3, .cards-4 { grid-template-columns: 1fr; } }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+    .mini-card h4 { font-size: 14.5px; color: var(--primary-dark); margin-bottom: 6px; }
+    .badge-sm {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .b-green { background: #d1fae5; color: #065f46; }
+    .b-blue { background: #dbeafe; color: #1e40af; }
+    .b-amber { background: #fef3c7; color: #92400e; }
+    .kw {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 12px;
+      margin: 2px 2px 2px 0;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a href="../index.html" style="display:inline-block;color:#dbeafe;text-decoration:none;margin-bottom:14px;font-size:14px">‹ 返回旅游总览</a>
+    <h1>12.31 — 1.5 眉县·太白山·鳌山 &amp; 西安夜游自驾规划</h1>
+    <p>首选方案：12.31 天津西 11:05 ➔ 杨陵南 17:27（¥575.5）｜ 不折返宝鸡，1.3 一路向东返西安逛大唐不夜城后回校</p>
+    <div class="pill-row">
+      <span class="pill">🚆 首选接站：杨陵南站（零绕路）</span>
+      <span class="pill">⚡ 纯电自驾：G30连霍高速+眉县快充</span>
+      <span class="pill">⛷️ 含鳌山滑雪（距汤峪仅65km/1h）</span>
+      <span class="pill">🏮 1.3 东返顺吃岐山臊子面 + 夜逛大唐不夜城</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="card" style="background:#eff6ff;color:#334155">行程草案：2026 年 12 月 31 日至 2027 年 1 月 5 日。车次、价格、开放情况及路况请在出发前再次确认。</div>
+
+  <div class="grid-2">
+    <!-- Left: Interactive Map -->
+    <div class="card">
+      <div class="card-title">交互式地理关系图（点击按钮切换视角与框选区域）</div>
+      <div class="map-controls">
+        <button class="map-btn active" onclick="focusZone('all', this)">全局框选（4大区域）</button>
+        <button class="map-btn" onclick="focusZone('pickup', this)">12.31 接站走廊</button>
+        <button class="map-btn" onclick="focusZone('meixian', this)">1.1 眉县·太白山·蔡家坡</button>
+        <button class="map-btn" onclick="focusZone('aoshan', this)">1.2 鳌山滑雪区</button>
+        <button class="map-btn" onclick="focusZone('xian', this)">1.3 东返沿途 &amp; 西安夜游</button>
+      </div>
+      <div id="map"></div>
+      <div class="legend">
+        <span><i class="dot-swatch" style="background:#2563eb;"></i> 接站走廊（创新港➔杨陵南➔眉县）</span>
+        <span><i class="dot-swatch" style="background:#059669;"></i> 眉县核心圈（太白山/红河谷/汤峪/蔡家坡）</span>
+        <span><i class="dot-swatch" style="background:#7c3aed;"></i> 鳌山滑雪圈（距汤峪仅65km/1h）</span>
+        <span><i class="dot-swatch" style="background:#d97706;"></i> 1.3 东返顺路圈（植物园/昆明池/大唐不夜城）</span>
+      </div>
+    </div>
+
+    <!-- Right: Day by Day Schedule -->
+    <div class="card">
+      <div class="card-title">每日详细时间表 &amp; 备选方案</div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showDay('d0', this)">12.31 接站</button>
+        <button class="tab-btn" onclick="showDay('d1', this)">1.1 太白山</button>
+        <button class="tab-btn" onclick="showDay('d2', this)">1.2 鳌山/红河谷</button>
+        <button class="tab-btn" onclick="showDay('d3', this)">1.3 东返西安夜游</button>
+        <button class="tab-btn" onclick="showDay('d4', this)">1.4-1.5 返津</button>
+      </div>
+
+      <!-- 12.31 -->
+      <div id="d0" class="day-panel active">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">11:05 — 17:27｜朋友高铁</div>
+            <div class="tl-title">天津西 ➔ 杨陵南（12306联程，¥575.5）</div>
+            <div class="tl-desc">研究生证若在优惠区间可打7.5折。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">16:40 — 17:27｜你从创新港出发</div>
+            <div class="tl-title">创新港走G30连霍高速向西 ➔ 杨陵南站</div>
+            <div class="tl-desc">车程约45分钟，完全避开西安绕城晚高峰。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">17:30 — 18:05｜直奔眉县县城</div>
+            <div class="tl-title">杨陵南继续向西开25~35分钟进眉县县城</div>
+            <div class="tl-desc">先吃农家暖锅/臊子面，顺便在县城快充桩补电至90%+。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">20:30｜入住眉县县城酒店</div>
+            <div class="tl-title">汉庭（美阳街店）或县城商务酒店</div>
+            <div class="tl-desc">¥220~300/晚，省掉跨年夜景区高价房费。</div>
+          </div>
+        </div>
+        <div class="alt-box">
+          <strong>备选车次：</strong>若11:05赶不上，可选 <b>12:17 天津西 ➔ 19:04 咸阳西（¥612.5）</b>，或 <b>11:39 到西安北 + 18:33 ➔ 18:44 西安西（¥594.5）</b>。
+        </div>
+      </div>
+
+      <!-- 1.1 -->
+      <div id="d1" class="day-panel">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">08:30 — 09:00｜前往太白山</div>
+            <div class="tl-title">眉县县城开车25分钟到汤峪游客中心</div>
+            <div class="tl-desc">可先去汤峪酒店寄存行李，14:00前必须入园。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">09:30 — 16:00｜太白山国家森林公园</div>
+            <div class="tl-title">景交车 + 天下索道直达“天圆地方”(3511m)</div>
+            <div class="tl-desc">看高山雪原、云海、冰瀑，不硬爬。成人全套 ¥304/人。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">17:00 — 21:30｜汤峪泡温泉 + 住宿</div>
+            <div class="tl-title">入住汤峪温泉/私汤酒店，吃炖土鸡/暖锅</div>
+            <div class="tl-desc">下山5分钟回酒店泡热汤解乏，住汤峪第2晚。</div>
+          </div>
+        </div>
+        <div class="alt-box warn">
+          <strong>备选方案（遇大雪索道停运或想省门票）：</strong><br>
+          直接改去隔壁 <b>红河谷森林公园</b>（淡季半价 ¥27/人）看冰瀑雪林，下午回汤峪泡汤。
+        </div>
+      </div>
+
+      <!-- 1.2 -->
+      <div id="d2" class="day-panel">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">08:30 — 09:45｜前往鳌山滑雪场</div>
+            <div class="tl-title">汤峪走眉太高速向西去鳌山（仅约65km/1h10m）</div>
+            <div class="tl-desc">比去宝鸡市区折返近得多，早点到避开下午雪具大厅排队。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">10:00 — 15:30｜鳌山滑雪度假区</div>
+            <div class="tl-title">西北最大雪场畅滑 + 赏高山雪景</div>
+            <div class="tl-desc">滑完可在太白县城吃羊杂汤/热面。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">16:00 — 17:15｜返回眉县县城住</div>
+            <div class="tl-title">趁天黑前下山回眉县县城（或住太白县城）</div>
+            <div class="tl-desc">住眉县县城约 ¥220~300，方便晚上充电，第二天直接向东回西安！</div>
+          </div>
+        </div>
+        <div class="alt-box">
+          <strong>备选方案：</strong>不想挤雪场或遇雪路管制，直接改去 <b>红河谷森林公园</b>（车程20分钟，¥27/人，人极少）。
+        </div>
+      </div>
+
+      <!-- 1.3 -->
+      <div id="d3" class="day-panel">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">09:30 — 11:30｜顺路吃正宗岐山臊子面 / 红河谷</div>
+            <div class="tl-title">选项A：开车15~20分钟去【蔡家坡/扶风】吃正宗一口香臊子面+擀面皮</div>
+            <div class="tl-desc">选项B：若1.2没去红河谷，也可上午先去红河谷逛2小时看冰瀑再出发。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">12:00 — 16:00｜一路向东回西安（两条路任选）</div>
+            <div class="tl-title">① 走【G30连霍高速】：1.5h直回西安/昆明池（最省时）</div>
+            <div class="tl-desc">② 走【关中环线S107】：沿秦岭北麓向东看山景，顺路经过周至<b>秦岭国家植物园</b>（淡季¥45）。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">16:00 — 17:30｜昆明池（七夕公园）看日落</div>
+            <div class="tl-title">免费开放大湖面，就在创新港东边20分钟</div>
+            <div class="tl-desc">冬天看芦苇、水鸟与落日，不挤且出片。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">18:00 — 21:30｜西安市区晚餐 + 大唐不夜城夜游</div>
+            <div class="tl-title">逛大唐不夜城（车停大悦城或曲江银泰，别停主干道）</div>
+            <div class="tl-desc">1.3是假期最后一晚，人流比1.1-1.2稍缓；21:30后开车35~40分钟回创新港。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.4-1.5 -->
+      <div id="d4" class="day-panel">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">1.4 全天｜创新港周边休整</div>
+            <div class="tl-title">你在校处理事务，朋友在创新港附近休息</div>
+            <div class="tl-desc">不用赶任何景点，好好睡觉充电。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">1.5 全天｜返津时间自由（待定）</div>
+            <div class="tl-title">可从【咸阳西】或【西安西】坐15分钟动车去西安北站</div>
+            <div class="tl-desc">开车送去咸阳西/西安西只要20~30分钟，再接西安北➔天津西高铁（如 G1714 13:17 或 G1702 13:36），选择很自由。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hotels & Weather -->
+  <div class="card">
+    <div class="card-title">酒店选择范围与避坑指南（12.31 — 1.3 共3晚拆分住最划算）</div>
+    <div class="cards-3">
+      <div class="mini-card">
+        <span class="badge-sm b-green">12.31 晚｜眉县县城</span>
+        <h4>性价比首选：¥220 ~ ¥300/晚</h4>
+        <p><b>推荐范围：</b>汉庭酒店（眉县美阳街店）、县城中心广场周边商务酒店。</p>
+        <p style="margin-top:6px;color:#475569;"><b>优势：</b>比跨年夜住景区便宜一半；快充桩密集、晚饭实惠不踩雷。</p>
+      </div>
+      <div class="mini-card">
+        <span class="badge-sm b-blue">1.1 晚｜汤峪温泉区</span>
+        <h4>只住这一晚泡汤：¥250 ~ ¥800/晚</h4>
+        <p><b>平价派：</b>太白山同阳/盛源酒店（¥250~380）+ 前台买8折公共温泉票。</p>
+        <p style="margin-top:6px;"><b>私汤派：</b>斯维登温泉公寓/一禾院子/南山别院（看清“真实温泉入户”，避开塑料浴缸假私汤）。</p>
+      </div>
+      <div class="mini-card">
+        <span class="badge-sm b-amber">1.2 晚｜眉县县城 / 太白县</span>
+        <h4>方便1.3直接东返：¥200 ~ ¥300/晚</h4>
+        <p><b>推荐：</b>滑完鳌山趁天黑前开回<b>眉县县城</b>住（¥220~300，好充电），1.3早上直接向东走蔡家坡/环山路回西安，不走任何回头路。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">现在就能去搜！各平台实拍核实关键词清单</div>
+    <div class="cards-4">
+      <div class="mini-card">
+        <h4>太白山（看最新雪况）</h4>
+        <p>小红书/抖音点<b>“最新发布”</b>搜：</p>
+        <div style="margin-top:6px;">
+          <span class="kw">太白山 12月 实拍</span>
+          <span class="kw">太白山 天圆地方 冬天</span>
+          <span class="kw">太白山 冬天值得去吗</span>
+        </div>
+        <p style="margin-top:6px;font-size:12px;color:#64748b;">公众号：<b>太白山</b>（查索道开放）</p>
+      </div>
+      <div class="mini-card">
+        <h4>鳌山滑雪 &amp; 路况</h4>
+        <p>小红书/抖音搜：</p>
+        <div style="margin-top:6px;">
+          <span class="kw">鳌山滑雪场 2026 开板</span>
+          <span class="kw">鳌山 元旦 人多吗</span>
+          <span class="kw">眉太高速 冬天好开吗</span>
+        </div>
+        <p style="margin-top:6px;font-size:12px;color:#64748b;">公众号：<b>鳌山滑雪度假区</b></p>
+      </div>
+      <div class="mini-card">
+        <h4>红河谷 &amp; 沿途景点</h4>
+        <p>小红书/抖音搜：</p>
+        <div style="margin-top:6px;">
+          <span class="kw">红河谷 冰瀑</span>
+          <span class="kw">昆明池 冬天 日落</span>
+          <span class="kw">秦岭国家植物园 冬天</span>
+        </div>
+        <p style="margin-top:6px;font-size:12px;color:#64748b;">公众号：<b>陕西红河谷森林公园</b></p>
+      </div>
+      <div class="mini-card">
+        <h4>美食 &amp; 电车充电</h4>
+        <p>大众点评/高德地图搜：</p>
+        <div style="margin-top:6px;">
+          <span class="kw">蔡家坡 岐山臊子面</span>
+          <span class="kw">眉县 农家暖锅</span>
+          <span class="kw">眉县 充电站</span>
+        </div>
+        <p style="margin-top:6px;font-size:12px;color:#64748b;">大唐不夜城停车搜：<b>曲江大悦城/银泰</b></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">天气监测机制 &amp; 恶劣天气应急预案（非常重要！）</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">监测时间节点</th>
+          <th style="width:28%;">重点看什么</th>
+          <th style="width:54%;">如果天气不好怎么办（应急替代方案）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>12.28 — 12.30</b><br>(出发前1~3天)</td>
+          <td>查 <b>眉县、太白县、太白山景区</b> 天气预报；看是否有寒潮暴雪预警。</td>
+          <td>若预报 1.1—1.2 秦岭暴雪/大风，<b>提前把汤峪高价房退掉</b>（选免费取消房的重要性！），改为低海拔溪谷+温泉+提前回西安吃逛。</td>
+        </tr>
+        <tr>
+          <td><b>1.1 早上 08:00</b><br>(进太白山前)</td>
+          <td>致电太白山客服 <b>0917-5716685</b> 确认<b>天下索道是否开放</b>（大风/大雪常停运）。</td>
+          <td><b>Plan B：</b>若索道停运，不去太白山花冤枉钱，直接转去隔壁 <b>红河谷森林公园（¥27/人）</b> 看溪谷冰瀑 + 下午直接去汤峪泡温泉躺平。</td>
+        </tr>
+        <tr>
+          <td><b>1.2 早上 08:00</b><br>(去鳌山前)</td>
+          <td>看高德导航 <b>眉太高速/太白县</b> 是否有冰雪封路或交通管制提示。</td>
+          <td><b>Plan B：</b>若山路结冰或封路，<b>电车绝对不硬闯山路</b>！直接改去 <b>红河谷</b> 或提前向东回西安（走G30高速全程平路安全）。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<script>
+  function showDay(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(id).classList.add('active');
+  }
+  if (typeof L === 'undefined') {
+    document.getElementById('map').textContent = '地图暂时无法加载，请检查网络连接。每日行程仍可查看。';
+    document.querySelectorAll('.map-btn').forEach(b => b.disabled = true);
+  } else {
+  const map = L.map('map').setView([34.22, 108.15], 9);
+  L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
+    subdomains: ['1', '2', '3', '4'],
+    attribution: '地图数据 &copy; 高德地图'
+  }).addTo(map);
+
+  const pts = {
+    xan: { name: '西安北站', coords: [34.376, 108.938], desc: '枢纽大站（1.5返天津经此站）', color: '#64748b' },
+    dtbyc:{ name: '大唐不夜城 (1.3夜游)', coords: [34.213, 108.964], desc: '1.3 晚上吃逛打卡，车停大悦城/曲江银泰，之后35分钟回创新港', color: '#d97706' },
+    kmc: { name: '昆明池·七夕公园', coords: [34.212, 108.765], desc: '1.3 下午看湖面日落（免费、开阔），距创新港20分钟', color: '#d97706' },
+    xaw: { name: '西安西站 (原阿房宫)', coords: [34.262, 108.777], desc: '12.31/1.5 备选站，距创新港25分钟', color: '#2563eb' },
+    ih:  { name: '西交大创新港 (你的起点)', coords: [34.256, 108.651], desc: '12.31 16:40 出发接站；1.3 晚夜游后回校', color: '#dc2626' },
+    xyw: { name: '咸阳西站', coords: [34.323, 108.647], desc: '12.31/1.5 备选站，距创新港20分钟', color: '#2563eb' },
+    zwy: { name: '秦岭国家植物园 (周至)', coords: [34.058, 108.342], desc: '1.3 走关中环线S107东返顺路点（淡季¥45）', color: '#d97706' },
+    yln: { name: '杨陵南站 🏆首选接站', coords: [34.253, 108.075], desc: '12.31 17:27 朋友下车，距创新港45分钟，零绕路', color: '#10b981' },
+    cjp: { name: '蔡家坡 / 岐山 (吃臊子面)', coords: [34.336, 107.615], desc: '1.3 上午顺路吃正宗一口香岐山臊子面+擀面皮', color: '#059669' },
+    mx:  { name: '眉县县城 (12.31/1.2住+快充)', coords: [34.272, 107.752], desc: '汉庭等 ¥220-300，吃暖锅+县城快充充满电', color: '#059669' },
+    ty:  { name: '汤峪镇 (1.1住温泉酒店)', coords: [34.156, 107.882], desc: '1.1 爬完太白山住这里泡温泉解乏', color: '#059669' },
+    hhg: { name: '红河谷森林公园', coords: [34.122, 107.768], desc: '冬半价 ¥27，人少看冰瀑（最佳Plan B）', color: '#059669' },
+    tbs: { name: '太白山·天圆地方', coords: [34.015, 107.775], desc: '1.1 索道直达3511m雪原（¥304/人）', color: '#059669' },
+    as:  { name: '鳌山滑雪场', coords: [34.018, 107.405], desc: '1.2 滑雪，距汤峪仅65km（约1h10m）', color: '#7c3aed' }
+  };
+
+  function makeIcon(color) {
+    return L.divIcon({
+      className: 'custom-pin',
+      html: `<div style="width:14px;height:14px;border-radius:50%;background:${color};border:2.5px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.4);"></div>`,
+      iconSize: [14, 14],
+      iconAnchor: [7, 7]
+    });
+  }
+
+  Object.values(pts).forEach(p => {
+    L.marker(p.coords, { icon: makeIcon(p.color) })
+      .addTo(map)
+      .bindPopup(`<b>${p.name}</b><br><span style="font-size:12px;color:#475569;">${p.desc}</span>`);
+  });
+
+  const zones = {
+    pickup: L.polygon([
+      [34.35, 108.02], [34.35, 108.82], [34.21, 108.82], [34.21, 108.02]
+    ], { color: '#2563eb', weight: 2, fillColor: '#3b82f6', fillOpacity: 0.08, dashArray: '6,6' }).addTo(map).bindTooltip('区域①：12.31 接站走廊（创新港 ➔ 杨陵南）', {sticky: true}),
+
+    meixian: L.polygon([
+      [34.37, 107.56], [34.37, 107.94], [33.98, 107.94], [33.98, 107.56]
+    ], { color: '#059669', weight: 2.5, fillColor: '#10b981', fillOpacity: 0.12 }).addTo(map).bindTooltip('区域②：眉县核心圈（县城+汤峪+红河谷+太白山+蔡家坡吃面）', {sticky: true}),
+
+    aoshan: L.polygon([
+      [34.10, 107.30], [34.10, 107.52], [33.95, 107.52], [33.95, 107.30]
+    ], { color: '#7c3aed', weight: 2.5, fillColor: '#8b5cf6', fillOpacity: 0.12 }).addTo(map).bindTooltip('区域③：鳌山滑雪圈（距汤峪仅约65km/1h）', {sticky: true}),
+
+    xian: L.polygon([
+      [34.28, 108.28], [34.28, 109.02], [34.02, 109.02], [34.02, 108.28]
+    ], { color: '#d97706', weight: 2.5, fillColor: '#f59e0b', fillOpacity: 0.10 }).addTo(map).bindTooltip('区域④：1.3 东返沿途 & 西安夜游（植物园/昆明池/大唐不夜城）', {sticky: true})
+  };
+
+  // Route Polylines
+  L.polyline([pts.ih.coords, pts.yln.coords, pts.mx.coords], { color: '#2563eb', weight: 3, dashArray: '6,6' }).addTo(map);
+  L.polyline([pts.ty.coords, pts.as.coords], { color: '#7c3aed', weight: 3 }).addTo(map);
+  L.polyline([pts.mx.coords, pts.zwy.coords, pts.kmc.coords, pts.dtbyc.coords, pts.ih.coords], { color: '#d97706', weight: 2.5, dashArray: '4,6' }).addTo(map);
+
+  const allGroup = L.featureGroup(Object.values(zones));
+  map.fitBounds(allGroup.getBounds(), { padding: [30, 30] });
+
+  window.focusZone = function (key, btn) {
+    document.querySelectorAll('.map-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (key === 'all') {
+      map.fitBounds(allGroup.getBounds(), { padding: [30, 30] });
+    } else {
+      map.fitBounds(zones[key].getBounds(), { padding: [50, 50] });
+    }
+  }
+
+  }
+</script>
+</body>
+</html>
