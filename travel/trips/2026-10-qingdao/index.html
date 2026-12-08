@@ -40,7 +40,7 @@
       grid-template-columns: 1.4fr 0.8fr;
       gap: 24px;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
     .trip-hero h1 {
       font-size: clamp(1.5rem, 3vw, 2.15rem);
@@ -69,13 +69,36 @@
     .fact-label { color: var(--ink-subtle); font-weight: 600; }
     .fact-val { color: var(--ink); font-weight: 700; text-align: right; }
 
+    /* Day Quick Jump Bar */
+    .day-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .day-jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+    .day-jump-pill:hover { border-color: var(--sage); color: var(--sage); }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 24px 26px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
     .card-title {
       font-size: 17px;
@@ -110,39 +133,98 @@
       line-height: 1.78;
     }
 
-    .photo-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .photo-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .photo-item {
+    /* Featured Natural Strip */
+    .featured-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+      align-items: stretch;
+    }
+    .feat-card {
       position: relative;
       border-radius: var(--radius-md);
       overflow: hidden;
       background: var(--surface-soft);
       border: 1px solid var(--border);
       cursor: zoom-in;
-      aspect-ratio: 4 / 3;
+      display: flex;
+      flex-direction: column;
     }
-    .photo-item.tall { aspect-ratio: 3 / 4; }
-    .photo-item img {
+    .feat-card img {
       width: 100%;
-      height: 100%;
+      height: 240px;
       object-fit: cover;
       display: block;
       transition: transform 0.3s ease;
     }
-    .photo-item:hover img { transform: scale(1.03); }
-    .photo-cap {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 24px 12px 10px;
-      background: linear-gradient(transparent, rgba(16, 33, 29, 0.74));
-      color: #ffffff;
-      font-size: 12px;
+    .feat-card:hover img { transform: scale(1.03); }
+    .feat-cap {
+      padding: 9px 12px;
+      font-size: 12.5px;
       font-weight: 600;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
     }
 
-    .review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    /* Natural Masonry Waterfall */
+    .album-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 12px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .album-head span.count {
+      font-size: 12px;
+      color: var(--ink-subtle);
+      font-weight: 600;
+    }
+    .masonry {
+      column-count: 4;
+      column-gap: 10px;
+    }
+    .m-item {
+      break-inside: avoid;
+      margin-bottom: 10px;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .m-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .m-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .m-time {
+      position: absolute;
+      right: 7px;
+      bottom: 7px;
+      background: rgba(16, 33, 29, 0.68);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .m-item:hover .m-time { opacity: 1; }
+
+    .review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
     .review-box {
       border-radius: var(--radius-md);
       padding: 16px 18px;
@@ -188,34 +270,68 @@
       border: 1px solid var(--border);
     }
 
+    /* Upgraded Lightbox with Prev/Next */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(15, 29, 26, 0.86);
+      background: rgba(12, 24, 21, 0.9);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 999;
       padding: 24px;
-      cursor: zoom-out;
     }
     .lightbox.open { display: flex; }
     .lightbox img {
-      max-width: 92vw;
-      max-height: 86vh;
+      max-width: 88vw;
+      max-height: 84vh;
       border-radius: 12px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+    }
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(0,0,0,0.45);
+      color: #ffffff;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-nav:hover { background: rgba(43,122,99,0.85); }
+    .lb-prev { left: 18px; }
+    .lb-next { right: 18px; }
+    .lb-close {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
     }
     .lightbox-cap {
       position: fixed;
-      bottom: 22px;
+      bottom: 20px;
       color: #eef5f2;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      background: rgba(0, 0, 0, 0.45);
-      padding: 6px 14px;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 6px 16px;
       border-radius: 999px;
     }
+
     .pager-bar {
       display: flex;
       flex-wrap: wrap;
@@ -224,10 +340,12 @@
       margin-top: 28px;
     }
 
+    @media (max-width: 1024px) { .masonry { column-count: 3; } }
     @media (max-width: 860px) {
-      .trip-hero, .split-grid, .review-grid, .photo-grid-3, .photo-grid-2 { grid-template-columns: 1fr; }
+      .trip-hero, .split-grid, .review-grid { grid-template-columns: 1fr; }
       #map { height: 340px; }
     }
+    @media (max-width: 600px) { .masonry { column-count: 2; } }
   </style>
 </head>
 <body>
@@ -248,191 +366,162 @@
     <main>
       <section class="trip-hero">
         <div>
-          <span class="badge badge-visited">● 已点亮 · 2026 国庆海滨篇</span>
+          <span class="badge badge-visited">● 已点亮 · 2026 国庆海滨篇 · 198 张影像全记录</span>
           <h1>红瓦绿树与血色晚霞：<br />青岛四日山海漫游</h1>
           <p>从信号山陡坡与小炒鸡、天主教堂海星与夜色赶海，到小麦岛绝美血红晚霞和海鲜疙瘩汤，最后钻进崂山觅天洞俯瞰山海。</p>
         </div>
         <div class="hero-facts">
           <div class="fact-row"><span class="fact-label">出行日期</span><span class="fact-val">2026.10.06 — 10.10</span></div>
           <div class="fact-row"><span class="fact-label">点亮城市</span><span class="fact-val">山东省 · 青岛市</span></div>
+          <div class="fact-row"><span class="fact-label">影像收录</span><span class="fact-val">198 张照片 + 2 段实拍视频</span></div>
           <div class="fact-row"><span class="fact-label">核心打卡</span><span class="fact-val">信号山 · 八大关 · 小麦岛 · 崂山</span></div>
-          <div class="fact-row"><span class="fact-label">前序旅程</span><span class="fact-val">10.06 中午从潍坊抵达青岛站</span></div>
         </div>
       </section>
 
       <!-- ==================== MODE 1: JOURNAL (DEFAULT) ==================== -->
       <div id="mode-journal">
+        <div class="day-jump-bar">
+          <a class="day-jump-pill" href="#day-1">Day 1 · 10.06 信号山与栈桥（31张）</a>
+          <a class="day-jump-pill" href="#day-2">Day 2 · 10.07 天主教堂与赶海（42张 + 视频）</a>
+          <a class="day-jump-pill" href="#day-3">Day 3 · 10.08 小麦岛血红晚霞（56张 + 视频）</a>
+          <a class="day-jump-pill" href="#day-4">Day 4 · 10.09 崂山弥天洞（69张）</a>
+        </div>
+
         <!-- Day 1 -->
-        <article class="card">
+        <article class="card" id="day-1">
           <span class="chapter-tag">DAY 01 · 10月06日</span>
           <h2 class="chapter-title">超大皮皮虾与“青岛万岁”扎啤，信号山到栈桥的陡坡夜归</h2>
           <p class="story-text">
             中午从潍坊顺利抵达<b>青岛站</b>，还没入住就先在酒店旁边点了一顿海鲜垫肚子——给你剥了好多皮皮虾，里面居然有几个个头超级大，再举起印着“青岛万岁”“好运”的扎啤杯，海滨假期的仪式感瞬间拉满！打车去酒店放好行李收拾一下已经是下午三四点，趁着天还亮赶紧去爬<b>信号山</b>。我们选了从北面绕过去，路好走很快就登顶了；不过山顶人还挺多，就没怎么拍，直接决定步行走到<b>栈桥</b>去吹海风。
           </p>
-          <div class="photo-grid-2" style="margin-bottom:14px;">
-            <div class="photo-item" onclick="openLightbox('images/IMG20261006134725.webp', '10.06 中午 · 青岛站旁海鲜局，举杯“青岛万岁”')">
-              <img src="images/IMG20261006134725.webp" alt="青岛万岁扎啤" loading="lazy" />
-              <div class="photo-cap">10.06 中午 · 举杯“青岛万岁”开局</div>
-            </div>
-            <div class="photo-item" onclick="openLightbox('images/IMG20261006180925.webp', '10.06 傍晚 · 栈桥海边暮色与青岛城市天际线')">
-              <img src="images/IMG20261006180925.webp" alt="栈桥暮色" loading="lazy" />
-              <div class="photo-cap">栈桥暮色 · 礁石与城市灯火</div>
-            </div>
-          </div>
           <p class="story-text">
             走到栈桥时刚好赶上天色渐暗，试着拍了不少照片，虽然逆光不算特别好出片，但海面上的晚景、来来往往的人群，还有海边赶海和潜水的人都特别有生活气。晚上坐地铁在<b>信号山站</b>下车往回走，才切身见识到青岛老城区的厉害——一路全是大陡坡，上了又下还特别陡峭，路边还有烟火气十足的新疆馕摊。回到酒店旁本来想吃烤串，结果去晚了师傅已经下班，幸好听我的改点了<b>小炒鸡配金黄贴饼</b>，外加一盘风味茄子，锅气十足、味道相当惊艳！
           </p>
-          <div class="photo-grid-3">
-            <div class="photo-item" onclick="openLightbox('images/IMG20261006190034.webp', '10.06 夜晚 · 栈桥海边夜色留影')">
-              <img src="images/IMG20261006190034.webp" alt="栈桥夜色人像" loading="lazy" />
-              <div class="photo-cap">栈桥夜色 · 海风微凉</div>
+          <div class="featured-row">
+            <div class="feat-card" onclick="openLightboxByFile('IMG20261006134725.webp', '10.06 中午 · 青岛站旁海鲜局，举杯“青岛万岁”')">
+              <img src="images/IMG20261006134725.webp" alt="青岛万岁扎啤" loading="lazy" />
+              <div class="feat-cap">10.06 中午 · “青岛万岁”扎啤开局</div>
             </div>
-            <div class="photo-item tall" onclick="openLightbox('images/IMG20261006195847.webp', '信号山站出来一路陡坡，偶遇热乎的新疆馕摊')">
-              <img src="images/IMG20261006195847.webp" alt="陡坡街头烟火" loading="lazy" />
-              <div class="photo-cap">老城陡坡街头 · 烟火气十足</div>
+            <div class="feat-card" onclick="openLightboxByFile('IMG20261006180925.webp', '10.06 傍晚 · 栈桥海边暮色与青岛城市天际线')">
+              <img src="images/IMG20261006180925.webp" alt="栈桥暮色" loading="lazy" />
+              <div class="feat-cap">栈桥暮色 · 礁石与城市灯火</div>
             </div>
-            <div class="photo-item" onclick="openLightbox('images/IMG20261006211049.webp', '10.06 深夜 · 烤串下班后点的神仙小炒鸡配贴饼')">
+            <div class="feat-card" onclick="openLightboxByFile('IMG20261006211049.webp', '10.06 深夜 · 烤串下班后点的神仙小炒鸡配贴饼')">
               <img src="images/IMG20261006211049.webp" alt="小炒鸡配贴饼" loading="lazy" />
-              <div class="photo-cap">意外之喜 · 酒店旁超香小炒鸡</div>
+              <div class="feat-cap">意外之喜 · 酒店旁超香小炒鸡</div>
             </div>
           </div>
+          <div class="album-head">
+            <span>📷 10.06 完整影像瀑布流</span>
+            <span class="count">共 31 张 · 按拍摄时间顺序排列</span>
+          </div>
+          <div class="masonry" id="masonry-10.06"></div>
         </article>
 
         <!-- Day 2 -->
-        <article class="card">
+        <article class="card" id="day-2">
           <span class="chapter-tag">DAY 02 · 10月07日</span>
           <h2 class="chapter-title">天主教堂与天使翅膀、炭烤鳗鱼、八大关看海与摸黑赶海</h2>
           <p class="story-text">
             第二天一大早又出门去了<b>圣弥厄尔天主教堂</b>与上街里老巷，在阳光下的石板路和<b>天使的翅膀</b>前美美拍了好多好看的照片，还顺手买了好多可爱小零件，包括后面背在身上的大海星。中午找了一家店吃<b>炭烤鳗鱼</b>，烤得外焦里嫩味道非常好，我还顺便干掉了好多碗香甜的南瓜粥。
           </p>
-          <div class="photo-grid-3" style="margin-bottom:14px;">
-            <div class="photo-item tall" onclick="openLightbox('images/IMG20261007105601.webp', '10.07 上午 · 天主教堂旁上街里老巷石板路')">
-              <img src="images/IMG20261007105601.webp" alt="上街里老巷" loading="lazy" />
-              <div class="photo-cap">上街里老巷 · 阳光石板路</div>
-            </div>
-            <div class="photo-item tall" onclick="openLightbox('images/IMG20261007115049.webp', '10.07 上午 · 天使的翅膀经典打卡')">
-              <img src="images/IMG20261007115049.webp" alt="天使的翅膀" loading="lazy" />
-              <div class="photo-cap">天主教堂旁 · 天使的翅膀</div>
-            </div>
-            <div class="photo-item" onclick="openLightbox('images/IMG20261007125436.webp', '10.07 中午 · 滋滋冒油的炭烤鳗鱼配南瓜粥')">
-              <img src="images/IMG20261007125436.webp" alt="炭烤鳗鱼" loading="lazy" />
-              <div class="photo-cap">中午干饭 · 炭烤鳗鱼配南瓜粥</div>
-            </div>
-          </div>
           <p class="story-text">
             下午沿着<b>八大关</b>一路走到<b>第二海水浴场</b>，终于看到了那种清亮开阔的真正大海！在海边松树下的长椅上吹风拍照，草帽就放在手边，松弛感拉满。等夜幕彻底黑下来，我们拎着全套赶海工具冲去海边——我背着满满一包装备真是累坏了！越走越深还专门记了一处岩石位置当坐标，最后真捡了好多小螃蟹。打车回去后还是去了前一天那家酒店旁的小店，这次点了一道“留心猪蹄”结果没有想象中好吃，幸好我还机智地点了一盘<b>土豆丝</b>，哈哈哈，不至于饿着肚子睡觉。
           </p>
-          <div class="photo-grid-3">
-            <div class="photo-item" onclick="openLightbox('images/IMG20261007161306.webp', '10.07 下午 · 八大关海边松树长椅，身后就是大海')">
+          <div class="featured-row">
+            <div class="feat-card" onclick="openLightboxByFile('IMG20261007115049.webp', '10.07 上午 · 天使的翅膀经典打卡')">
+              <img src="images/IMG20261007115049.webp" alt="天使的翅膀" loading="lazy" />
+              <div class="feat-cap">天主教堂旁 · 天使的翅膀</div>
+            </div>
+            <div class="feat-card" onclick="openLightboxByFile('IMG20261007125436.webp', '10.07 中午 · 滋滋冒油的炭烤鳗鱼配南瓜粥')">
+              <img src="images/IMG20261007125436.webp" alt="炭烤鳗鱼" loading="lazy" />
+              <div class="feat-cap">中午干饭 · 炭烤鳗鱼配南瓜粥</div>
+            </div>
+            <div class="feat-card" onclick="openLightboxByFile('IMG20261007161306.webp', '10.07 下午 · 八大关海边松树长椅，身后就是大海')">
               <img src="images/IMG20261007161306.webp" alt="八大关海边长椅" loading="lazy" />
-              <div class="photo-cap">八大关海边长椅 · 松影与海</div>
+              <div class="feat-cap">八大关海边长椅 · 松影与海</div>
             </div>
-            <div class="photo-item" onclick="openLightbox('images/IMG20261007153731.webp', '10.07 下午 · 第二海水浴场清亮透蓝的海湾与礁石')">
-              <img src="images/IMG20261007153731.webp" alt="第二海水浴场海湾" loading="lazy" />
-              <div class="photo-cap">第二海水浴场 · 真正的大海</div>
-            </div>
-            <div style="border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--border);background:#0f1d1a;display:flex;flex-direction:column;">
-              <video controls preload="metadata" playsinline style="width:100%;height:100%;max-height:220px;object-fit:cover;display:block;">
+            <div class="feat-card" style="cursor:default;">
+              <video controls preload="metadata" playsinline style="width:100%;height:240px;object-fit:cover;display:block;background:#0f1d1a;">
                 <source src="images/night-beachcombing.mp4" type="video/mp4" />
               </video>
-              <div style="padding:7px 10px;background:var(--surface-soft);font-size:12px;font-weight:600;color:var(--ink-muted);border-top:1px solid var(--border);">🎬 10.07 夜晚 · 摸黑赶海实拍</div>
+              <div class="feat-cap">🎬 10.07 夜晚 · 摸黑赶海实拍视频</div>
             </div>
           </div>
+          <div class="album-head">
+            <span>📷 10.07 完整影像瀑布流</span>
+            <span class="count">共 42 张 · 按拍摄时间顺序排列</span>
+          </div>
+          <div class="masonry" id="masonry-10.07"></div>
         </article>
 
         <!-- Day 3 -->
-        <article class="card">
+        <article class="card" id="day-3">
           <span class="chapter-tag">DAY 03 · 10月08日</span>
           <h2 class="chapter-title">海边蓝色连衣裙、燕儿岛海岸线与小麦岛血红色晚霞</h2>
           <p class="story-text">
-            第三天舒舒服服睡了个懒觉，中午去炫了三大盘香喷喷的<b>铁板菜</b>。吃完饭逛街时还买了一身特别适合海边穿的<b>蓝色连衣裙</b>，接着就从<b>燕儿岛</b>开始沿着海岸线慢慢散步。海风里成群的海鸥和沙滩上的白鸽特别惬意，不过你踩在沙子上直嫌硌脚，幸好我穿的是包脚鞋没穿拖鞋，要不然我也得喊硌得慌。
+            第三天舒舒服服睡了个懒觉，中午去炫了三大盘香喷喷的<b>铁板菜</b>。吃完饭逛街时还买了一身特别适合海边穿的<b>蓝色连衣裙</b>，接着就从<b>燕儿岛</b>开始沿着海岸线慢慢散步。海风里成群的海鸥和沙滩上的白鸽特别惬意，不过你踩在沙子上直呼硌脚，幸好我穿的是包脚鞋没穿拖鞋，要不然我也得喊硌得慌。
           </p>
           <p class="story-text">
             走走拍拍一直逛到傍晚的<b>小麦岛</b>，那天晚上的晚霞简直是一绝——整片天空都被染成了浓烈的<b>血红色</b>，倒映在海面上美到失语。我们在小麦岛海边坐了好久好久，因为你的脚沾了水有些凉，我一直用手帮你暖着。天黑后在回酒店的路上偶然撞见一家不起眼的苍蝇小店，进去点了一大盆<b>海鲜疙瘩汤</b>，果然没让你失望，鲜掉眉毛非常好喝！倒是旁边点的那个排骨又油又腻不太好吃，一路走回去一路吐槽个不停。
           </p>
-          <div class="photo-grid-2" style="margin-bottom:12px;">
-            <div class="photo-item" onclick="openLightbox('images/IMG20261008125342.webp', '10.08 中午 · 睡醒后满足的铁板菜三大盘')">
+          <div class="featured-row">
+            <div class="feat-card" onclick="openLightboxByFile('IMG20261008125342.webp', '10.08 中午 · 睡醒后满足的铁板菜三大盘')">
               <img src="images/IMG20261008125342.webp" alt="铁板菜" loading="lazy" />
-              <div class="photo-cap">10.08 中午 · 香喷喷的铁板菜</div>
+              <div class="feat-cap">10.08 中午 · 香喷喷的铁板菜</div>
             </div>
-            <div class="photo-item" onclick="openLightbox('images/IMG20261008154447.webp', '10.08 下午 · 燕儿岛海岸线与盘旋的海鸥')">
-              <img src="images/IMG20261008154447.webp" alt="燕儿岛海鸥海岸线" loading="lazy" />
-              <div class="photo-cap">燕儿岛海岸线 · 漫天海鸥</div>
-            </div>
-          </div>
-          <div class="photo-grid-2" style="margin-bottom:12px;">
-            <div class="photo-item" onclick="openLightbox('images/IMG20261008154640.webp', '海边沙滩与停歇的白鸽')">
-              <img src="images/IMG20261008154640.webp" alt="沙滩白鸽" loading="lazy" />
-              <div class="photo-cap">海边沙滩与成群白鸽</div>
-            </div>
-            <div class="photo-item" onclick="openLightbox('images/IMG20261008154900.webp', '海浪拍打沙滩，远处海面上点缀着小岛与帆影')">
-              <img src="images/IMG20261008154900.webp" alt="海岸海浪与帆影" loading="lazy" />
-              <div class="photo-cap">海岸漫步 · 海浪与远方帆影</div>
-            </div>
-          </div>
-          <div class="photo-grid-3">
-            <div class="photo-item" onclick="openLightbox('images/IMG20261008174534.webp', '10.08 傍晚 · 小麦岛绝美血红色晚霞')">
+            <div class="feat-card" onclick="openLightboxByFile('IMG20261008174534.webp', '10.08 傍晚 · 小麦岛绝美血红色晚霞')">
               <img src="images/IMG20261008174534.webp" alt="小麦岛血红晚霞" loading="lazy" />
-              <div class="photo-cap">小麦岛绝美晚霞 · 染红海天</div>
+              <div class="feat-cap">小麦岛绝美晚霞 · 染红海天</div>
             </div>
-            <div style="border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--border);background:#0f1d1a;display:flex;flex-direction:column;">
-              <video controls preload="metadata" playsinline poster="images/IMG20261008174534.webp" style="width:100%;height:100%;max-height:220px;object-fit:cover;display:block;">
+            <div class="feat-card" style="cursor:default;">
+              <video controls preload="metadata" playsinline poster="images/IMG20261008174534.webp" style="width:100%;height:240px;object-fit:cover;display:block;background:#0f1d1a;">
                 <source src="images/xiaomaidao-sunset.mp4" type="video/mp4" />
               </video>
-              <div style="padding:7px 10px;background:var(--surface-soft);font-size:12px;font-weight:600;color:var(--ink-muted);border-top:1px solid var(--border);">🎬 小麦岛晚霞海浪实拍视频</div>
+              <div class="feat-cap">🎬 小麦岛晚霞海浪实拍视频</div>
             </div>
-            <div class="photo-item" onclick="openLightbox('images/IMG20261008191806.webp', '10.08 晚上 · 苍蝇小店超好喝的海鲜疙瘩汤与吐槽的排骨')">
+            <div class="feat-card" onclick="openLightboxByFile('IMG20261008191806.webp', '10.08 晚上 · 苍蝇小店超好喝的海鲜疙瘩汤与吐槽的排骨')">
               <img src="images/IMG20261008191806.webp" alt="海鲜疙瘩汤" loading="lazy" />
-              <div class="photo-cap">神级海鲜疙瘩汤（附带腻排骨）</div>
+              <div class="feat-cap">神级海鲜疙瘩汤（附带腻排骨）</div>
             </div>
           </div>
+          <div class="album-head">
+            <span>📷 10.08 完整影像瀑布流</span>
+            <span class="count">共 56 张 · 按拍摄时间顺序排列</span>
+          </div>
+          <div class="masonry" id="masonry-10.08"></div>
         </article>
 
         <!-- Day 4 -->
-        <article class="card">
+        <article class="card" id="day-4">
           <span class="chapter-tag">DAY 04 · 10月09日 &amp; 复盘</span>
           <h2 class="chapter-title">两小时地铁睡到崂山，钻进弥天洞与寿字前的山海</h2>
           <p class="story-text">
             最后一天计划去<b>崂山</b>，早上起得还挺早，万万没想到地铁单程就要坐足足两个小时，路上一大半时间都在歪头睡觉，等到景区山海边其实已经快中午了。带来的一大堆零食、泡面和火腿肠早早就一路炫完了！不过进到山里越到后面越有意思，我们钻进奇险又狭窄的<b>弥天洞（觅天洞）</b>一路手脚并用往上爬，还在洞里和岩石缝隙里拍了几张酷酷的照片，又在巨大的<b>寿字石刻</b>面前留了影，最后站在观景台上看崂山奇石与大海连成一片，为这次青岛之行画上圆满句号。
           </p>
-          <div class="photo-grid-2" style="margin-bottom:12px;">
-            <div class="photo-item" onclick="openLightbox('images/IMG20261009113820.webp', '10.09 中午 · 坐了两小时地铁终于见到崂山的大海')">
-              <img src="images/IMG20261009113820.webp" alt="崂山大海" loading="lazy" />
-              <div class="photo-cap">10.09 中午 · 终于抵达崂山海边</div>
-            </div>
-            <div class="photo-item" onclick="openLightbox('images/IMG20261009125100.webp', '崂山山海奇观 · 岩石山体直面蔚蓝海岸')">
-              <img src="images/IMG20261009125100.webp" alt="崂山山海" loading="lazy" />
-              <div class="photo-cap">崂山 · 山海相连的岩石海岸</div>
-            </div>
-          </div>
-          <div class="photo-grid-3" style="margin-bottom:12px;">
-            <div class="photo-item tall" onclick="openLightbox('images/IMG20261009150806.webp', '弥天洞（觅天洞）洞口 · 托举岩石打卡留念')">
+          <div class="featured-row">
+            <div class="feat-card" onclick="openLightboxByFile('IMG20261009150806.webp', '弥天洞（觅天洞）洞口 · 托举岩石打卡留念')">
               <img src="images/IMG20261009150806.webp" alt="觅天洞洞口打卡" loading="lazy" />
-              <div class="photo-cap">觅天洞入口 · 托举奇石留念</div>
+              <div class="feat-cap">觅天洞入口 · 托举奇石留念</div>
             </div>
-            <div class="photo-item tall" onclick="openLightbox('images/IMG20261009151318.webp', '洞内几乎垂直的窄铁梯，手脚并用往上爬')">
-              <img src="images/IMG20261009151318.webp" alt="觅天洞内铁梯" loading="lazy" />
-              <div class="photo-cap">洞内窄铁梯 · 手脚并用攀爬</div>
-            </div>
-            <div class="photo-item tall" onclick="openLightbox('images/IMG20261009151539.webp', '从弥天洞石缝向外望去的山海画框')">
+            <div class="feat-card" onclick="openLightboxByFile('IMG20261009151539.webp', '从弥天洞石缝向外望去的山海画框')">
               <img src="images/IMG20261009151539.webp" alt="石缝山海" loading="lazy" />
-              <div class="photo-cap">石缝里的山海画框</div>
+              <div class="feat-cap">石缝里的山海画框</div>
             </div>
-          </div>
-          <div class="photo-grid-3" style="margin-bottom:16px;">
-            <div class="photo-item" onclick="openLightbox('images/IMG20261009151835.webp', '崂山奇峰怪石与远方海岛同框')">
-              <img src="images/IMG20261009151835.webp" alt="崂山奇石海景" loading="lazy" />
-              <div class="photo-cap">奇峰怪石与蔚蓝海岛</div>
-            </div>
-            <div class="photo-item" onclick="openLightbox('images/IMG20261009153435.webp', '手捧草帽吹海风，身后是海天一色与岛屿')">
+            <div class="feat-card" onclick="openLightboxByFile('IMG20261009153435.webp', '手捧草帽吹海风，身后是海天一色与岛屿')">
               <img src="images/IMG20261009153435.webp" alt="崂山草帽海风" loading="lazy" />
-              <div class="photo-cap">山顶吹海风 · 草帽与蔚蓝海岸</div>
+              <div class="feat-cap">山顶吹海风 · 草帽与蔚蓝海岸</div>
             </div>
-            <div class="photo-item" onclick="openLightbox('images/IMG20261009155559.webp', '崂山顶观景台 · 俯瞰山海与红瓦渔村')">
+            <div class="feat-card" onclick="openLightboxByFile('IMG20261009155559.webp', '崂山顶观景台 · 俯瞰山海与红瓦渔村')">
               <img src="images/IMG20261009155559.webp" alt="崂山山顶全景" loading="lazy" />
-              <div class="photo-cap">山顶观景台俯瞰山海渔村</div>
+              <div class="feat-cap">山顶观景台俯瞰山海渔村</div>
             </div>
           </div>
+          <div class="album-head">
+            <span>📷 10.09 完整影像瀑布流</span>
+            <span class="count">共 69 张 · 按拍摄时间顺序排列</span>
+          </div>
+          <div class="masonry" id="masonry-10.09"></div>
 
           <div class="review-grid">
             <div class="review-box good">
@@ -495,18 +584,141 @@
 
     <footer class="site-footer">
       <span>TRAVEL NOTES · 青岛四日山海足迹</span>
-      <span>点击任意照片可查看大图</span>
+      <span>点击任意照片可查看大图，支持键盘 ← / → 翻页</span>
     </footer>
   </div>
 
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <button class="lb-close" onclick="closeLightbox()" aria-label="关闭">×</button>
+    <button class="lb-nav lb-prev" onclick="stepLightbox(-1)" aria-label="上一张">‹</button>
     <img id="lb-img" src="" alt="" />
+    <button class="lb-nav lb-next" onclick="stepLightbox(1)" aria-label="下一张">›</button>
     <div class="lightbox-cap" id="lb-cap"></div>
   </div>
 
   <script src="../../data/travel-data.js"></script>
   <script>
     window.initTravelQuickNav("2026-10-qingdao", "../../");
+
+    const PHOTO_MANIFEST = {
+      "10.06": [
+        "IMG20261006134725.webp","IMG20261006141710.webp","IMG20261006141719.webp","IMG20261006150124.webp",
+        "IMG20261006180500.webp","IMG20261006180506.webp","IMG20261006180925.webp","IMG20261006181333.webp",
+        "IMG20261006181344.webp","IMG20261006181415.webp","IMG20261006181423.webp","IMG20261006181457.webp",
+        "IMG20261006183200.webp","IMG20261006183858.webp","IMG20261006190034.webp","IMG20261006190111.webp",
+        "IMG20261006190334.webp","IMG20261006191407.webp","IMG20261006191627.webp","IMG20261006191636.webp",
+        "IMG20261006191639.webp","IMG20261006191704.webp","IMG20261006192036.webp","IMG20261006192059.webp",
+        "IMG20261006194553.webp","IMG20261006194558.webp","IMG20261006195847.webp","IMG20261006202821.webp",
+        "IMG20261006202835.webp","IMG20261006211049.webp","IMG20261006211054.webp"
+      ],
+      "10.07": [
+        "IMG20261007105601.webp","IMG20261007105750.webp","IMG20261007105758.webp","IMG20261007112232.webp",
+        "IMG20261007112235.webp","IMG20261007112854.webp","IMG20261007112929.webp","IMG20261007113233.webp",
+        "IMG20261007113528.webp","IMG20261007113535.webp","IMG20261007115049.webp","IMG20261007115308.webp",
+        "IMG20261007123017.webp","IMG20261007125436.webp","IMG20261007140156.webp","IMG20261007140203.webp",
+        "IMG20261007153702.webp","IMG20261007153722.webp","IMG20261007153731.webp","IMG20261007153732.webp",
+        "IMG20261007154000.webp","IMG20261007154055.webp","IMG20261007155850.webp","IMG20261007160033.webp",
+        "IMG20261007160307.webp","IMG20261007161306.webp","IMG20261007161520.webp","IMG20261007161630.webp",
+        "IMG20261007161643.webp","IMG20261007162404.webp","IMG20261007162405.webp","IMG20261007162530.webp",
+        "IMG20261007162558.webp","IMG20261007162933.webp","IMG20261007163433.webp","IMG20261007164516.webp",
+        "IMG20261007165709.webp","IMG20261007165801.webp","IMG20261007172752.webp","IMG20261007172951.webp",
+        "IMG20261007203024.webp","IMG_20261007_202805.webp"
+      ],
+      "10.08": [
+        "IMG20261008073753.webp","IMG20261008125328.webp","IMG20261008125342.webp","IMG20261008144713.webp",
+        "IMG20261008144733.webp","IMG20261008154447.webp","IMG20261008154457.webp","IMG20261008154640.webp",
+        "IMG20261008154741.webp","IMG20261008154900.webp","IMG20261008155511.webp","IMG20261008161533.webp",
+        "IMG20261008161611.webp","IMG20261008161738.webp","IMG20261008161953.webp","IMG20261008162116.webp",
+        "IMG20261008162143.webp","IMG20261008162204.webp","IMG20261008162216.webp","IMG20261008162333.webp",
+        "IMG20261008162915.webp","IMG20261008162917.webp","IMG20261008162925.webp","IMG20261008162929.webp",
+        "IMG20261008163025.webp","IMG20261008163351.webp","IMG20261008163609.webp","IMG20261008164459.webp",
+        "IMG20261008164522.webp","IMG20261008164710.webp","IMG20261008164718.webp","IMG20261008165302.webp",
+        "IMG20261008171357.webp","IMG20261008171403.webp","IMG20261008171408.webp","IMG20261008171604.webp",
+        "IMG20261008171606.webp","IMG20261008171625.webp","IMG20261008171721.webp","IMG20261008171739.webp",
+        "IMG20261008171747.webp","IMG20261008171849.webp","IMG20261008172441.webp","IMG20261008172447.webp",
+        "IMG20261008174404.webp","IMG20261008174446.webp","IMG20261008174534.webp","IMG20261008175518.webp",
+        "IMG20261008191806.webp","IMG20261008192136.webp","IMG20261008192515.webp","IMG20261008192517.webp",
+        "IMG20261008192610.webp","IMG20261008193712.webp","IMG20261008193759.webp","IMG20261008194908 (1).webp"
+      ],
+      "10.09": [
+        "IMG20261009113820.webp","IMG20261009125009 (1).webp","IMG20261009125100.webp","IMG20261009132945 (1).webp",
+        "IMG20261009145146 (1).webp","IMG20261009145208 (1).webp","IMG20261009145211 (1).webp","IMG20261009145216 (1).webp",
+        "IMG20261009145218 (1).webp","IMG20261009150705.webp","IMG20261009150746.webp","IMG20261009150752.webp",
+        "IMG20261009150806.webp","IMG20261009150814.webp","IMG20261009150943.webp","IMG20261009150952.webp",
+        "IMG20261009151023.webp","IMG20261009151028.webp","IMG20261009151318.webp","IMG20261009151518.webp",
+        "IMG20261009151530.webp","IMG20261009151539.webp","IMG20261009151609.webp","IMG20261009151614.webp",
+        "IMG20261009151648.webp","IMG20261009151742.webp","IMG20261009151835.webp","IMG20261009152102.webp",
+        "IMG20261009152331.webp","IMG20261009152334.webp","IMG20261009152357.webp","IMG20261009152420.webp",
+        "IMG20261009152523.webp","IMG20261009152705.webp","IMG20261009152706.webp","IMG20261009152730.webp",
+        "IMG20261009152732.webp","IMG20261009152736.webp","IMG20261009152746.webp","IMG20261009152748.webp",
+        "IMG20261009152917.webp","IMG20261009152924.webp","IMG20261009152928.webp","IMG20261009153237.webp",
+        "IMG20261009153435.webp","IMG20261009153523.webp","IMG20261009153602 (1).webp","IMG20261009153619 (1).webp",
+        "IMG20261009153625 (1).webp","IMG20261009154517 (1).webp","IMG20261009154652.webp","IMG20261009154654.webp",
+        "IMG20261009154658.webp","IMG20261009155130.webp","IMG20261009155134.webp","IMG20261009155550.webp",
+        "IMG20261009155559.webp","IMG20261009160100.webp","IMG20261009163920.webp","IMG20261009163928.webp",
+        "IMG20261009164057.webp","IMG20261009164107.webp","IMG20261009164114.webp","IMG20261009164745.webp",
+        "IMG20261009195110.webp","IMG20261009195156.webp","IMG20261009195159.webp","IMG20261009195201.webp",
+        "IMG20261009200415.webp"
+      ]
+    };
+
+    const ALL_PHOTOS = [];
+    function extractTimeLabel(day, fname) {
+      const m = fname.match(/202610\d{2}_?(\d{2})(\d{2})/);
+      return m ? `${day} ${m[1]}:${m[2]}` : day;
+    }
+
+    Object.entries(PHOTO_MANIFEST).forEach(([day, files]) => {
+      const box = document.getElementById(`masonry-${day}`);
+      if (!box) return;
+      box.innerHTML = files.map(f => {
+        const idx = ALL_PHOTOS.length;
+        const timeStr = extractTimeLabel(day, f);
+        ALL_PHOTOS.push({ file: f, src: `images/${f}`, cap: timeStr });
+        return `
+          <div class="m-item" onclick="openLightboxIndex(${idx})">
+            <img src="images/${f}" alt="${timeStr}" loading="lazy" />
+            <span class="m-time">${timeStr.split(" ")[1] || ""}</span>
+          </div>
+        `;
+      }).join("");
+    });
+
+    let currentLbIndex = 0;
+    function renderLightbox() {
+      const item = ALL_PHOTOS[currentLbIndex];
+      if (!item) return;
+      document.getElementById("lb-img").src = item.src;
+      document.getElementById("lb-cap").textContent = `${currentLbIndex + 1} / ${ALL_PHOTOS.length} · ${item.cap}`;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function openLightboxIndex(idx) {
+      currentLbIndex = idx;
+      renderLightbox();
+    }
+    function openLightboxByFile(fname, customCap) {
+      const idx = ALL_PHOTOS.findIndex(p => p.file === fname);
+      if (idx >= 0) {
+        currentLbIndex = idx;
+        renderLightbox();
+        if (customCap) {
+          document.getElementById("lb-cap").textContent = `${idx + 1} / ${ALL_PHOTOS.length} · ${customCap}`;
+        }
+      }
+    }
+    function stepLightbox(delta) {
+      currentLbIndex = (currentLbIndex + delta + ALL_PHOTOS.length) % ALL_PHOTOS.length;
+      renderLightbox();
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("lightbox").classList.contains("open")) return;
+      if (e.key === "ArrowRight") stepLightbox(1);
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
+      else if (e.key === "Escape") closeLightbox();
+    });
 
     function switchMode(mode, btn) {
       document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
@@ -516,15 +728,6 @@
       if (mode === "plan" && window._qdMap) {
         setTimeout(() => window._qdMap.invalidateSize(), 60);
       }
-    }
-
-    function openLightbox(src, cap) {
-      document.getElementById("lb-img").src = src;
-      document.getElementById("lb-cap").textContent = cap || "";
-      document.getElementById("lightbox").classList.add("open");
-    }
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("open");
     }
 
     if (typeof L !== "undefined") {
