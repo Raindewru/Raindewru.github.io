@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>英语语法与错题本 · 剑桥初级英语</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="back-link" href="../index.html">← 返回导航</a>
+          <div>
+            <h1 class="app-title">剑桥初级英语 · 语法与错题本</h1>
+            <p class="app-subtitle" id="meta-summary"></p>
+          </div>
+        </div>
+        <nav class="main-tabs" role="tablist" aria-label="功能切换">
+          <button type="button" class="tab-btn is-active" data-tab="grammar" role="tab" aria-selected="true">
+            核心语法
+          </button>
+          <button type="button" class="tab-btn" data-tab="connections" role="tab" aria-selected="false">
+            每日小结 <span class="tab-badge" id="badge-connections">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="stories" role="tab" aria-selected="false">
+            错题串联故事 <span class="tab-badge" id="badge-stories">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="mistakes" role="tab" aria-selected="false">
+            错题整理 <span class="tab-badge" id="badge-mistakes">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="verbs" role="tab" aria-selected="false">
+            过去式 / 分词表 <span class="tab-badge" id="badge-verbs">0</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- 颜色图例（语法、串联与错题共用） -->
+      <div class="legend-bar" id="legend-bar" aria-label="句子成分颜色说明"></div>
+
+      <!-- 1. 核心语法 -->
+      <section id="panel-grammar" class="tab-panel is-active" role="tabpanel">
+        <div class="grammar-layout">
+          <aside class="unit-sidebar" id="unit-sidebar" aria-label="章节目录"></aside>
+          <main class="unit-detail" id="unit-detail"></main>
+        </div>
+      </section>
+
+      <!-- 2. 每日小结（横向对比与句子演变） -->
+      <section id="panel-connections" class="tab-panel" role="tabpanel">
+        <div class="toolbar">
+          <div class="toolbar-row">
+            <input type="search" id="conn-search" class="unit-search" style="margin-bottom:0;max-width:260px;" placeholder="搜索小结主题或关键词..." />
+            <div class="pill-group" id="conn-type-filters">
+              <button type="button" class="pill is-active" data-conn-type="all">全部类型</button>
+              <button type="button" class="pill" data-conn-type="evolution">句子演变</button>
+              <button type="button" class="pill" data-conn-type="matrix">横向对比</button>
+            </div>
+            <button type="button" class="btn-ghost" id="btn-reset-conn">重置</button>
+          </div>
+          <div class="tag-filter-bar" id="conn-topic-filters"></div>
+        </div>
+        <div class="connections-list" id="connections-list"></div>
+      </section>
+
+      <!-- 3. 错题串联故事 -->
+      <section id="panel-stories" class="tab-panel" role="tabpanel">
+        <div class="toolbar">
+          <div class="toolbar-row">
+            <input type="search" id="story-search" class="unit-search" style="margin-bottom:0;max-width:260px;" placeholder="搜索故事标题、错题或关键词..." />
+            <button type="button" class="btn-ghost" id="btn-reset-stories">重置筛选</button>
+          </div>
+          <div class="tag-filter-bar" id="story-topic-filters"></div>
+        </div>
+        <div class="mistake-stories-box" id="mistake-stories-box"></div>
+      </section>
+
+      <!-- 3. 错题整理 -->
+      <section id="panel-mistakes" class="tab-panel" role="tabpanel">
+        <div class="toolbar">
+          <div class="toolbar-row">
+            <label class="select-wrap">
+              <span>章节：</span>
+              <select id="filter-unit"></select>
+            </label>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="toggle-mistake-quiz" />
+              <span>自测模式（隐藏答案与错因）</span>
+            </label>
+            <button type="button" class="btn-ghost" id="btn-reset-mistakes">重置筛选</button>
+          </div>
+          <div class="tag-filter-bar" id="tag-filter-bar"></div>
+        </div>
+        <div class="tag-guide-box" id="tag-guide-box" hidden></div>
+        <div class="mistakes-meta" id="mistakes-meta"></div>
+        <div class="mistakes-list" id="mistakes-list"></div>
+      </section>
+
+      <!-- 4. 过去式 & 过去分词表 -->
+      <section id="panel-verbs" class="tab-panel" role="tabpanel">
+        <div class="toolbar">
+          <div class="toolbar-row">
+            <label class="select-wrap">
+              <span>排序：</span>
+              <select id="verb-sort">
+                <option value="count">按错题次数</option>
+                <option value="alpha">按字母 A-Z</option>
+              </select>
+            </label>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="toggle-verb-quiz" />
+              <span>默写模式（遮盖过去式 / 分词 / 提示）</span>
+            </label>
+          </div>
+        </div>
+        <div class="verb-table-wrap">
+          <table class="verb-table">
+            <thead>
+              <tr>
+                <th>原形 &amp; 释义</th>
+                <th>过去式 (Past)</th>
+                <th>过去分词 (P.P.)</th>
+                <th>记忆小提示</th>
+                <th>错题出现</th>
+              </tr>
+            </thead>
+            <tbody id="verb-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="groups.js"></script>
+    <script src="units-1-39.js"></script>
+    <script src="units-40-84.js"></script>
+    <script src="units-85-115.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
