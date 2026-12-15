@@ -19,7 +19,10 @@
     filterUnit: "all",
     filterUnitsGroup: null,
     filterTag: "all",
-    mistakeQuiz: false,
+    mistakeQuiz: true,
+    showAllAnswers: false,
+    mistakeDrafts: {},
+    revealedMistakes: new Set(),
     verbSort: "count",
     verbQuiz: false,
     highlightMistakeId: null,
@@ -56,6 +59,7 @@
     tagFilterBar: document.getElementById("tag-filter-bar"),
     tagGuideBox: document.getElementById("tag-guide-box"),
     toggleMistakeQuiz: document.getElementById("toggle-mistake-quiz"),
+    btnToggleAllAnswers: document.getElementById("btn-toggle-all-answers"),
     btnResetMistakes: document.getElementById("btn-reset-mistakes"),
     mistakesMeta: document.getElementById("mistakes-meta"),
     mistakesList: document.getElementById("mistakes-list"),
@@ -637,6 +641,86 @@
     return num === 0 ? "U1-8 综合自测" : `Unit ${num}`;
   }
 
+  const BOOK_EXERCISE_TYPES = {
+    "1.3": "完成句子",
+    "1.6": "按真实情况写肯定或否定句",
+    "2.2": "连词成疑问句",
+    "2.3": "完成疑问句",
+    "3.2": "用所给动词完成句子",
+    "3.4": "按真实情况造句",
+    "5.4": "用所给词语造句",
+    "6.1": "写出否定句",
+    "8.2": "填入 am/is/are 或 do/does",
+    "8.3": "现在进行时或一般现在时",
+    "14.2": "过去进行时或一般过去时",
+    "20.1": "完成回答",
+    "20.2": "判断对错并改正",
+    "20.3": "现在完成时或一般过去时",
+    "21.1": "用括号中的词语造句",
+    "21.2": "改正句子",
+    "21.3": "用被动语态完成句子",
+    "21.4": "写出出生地",
+    "22.1": "看图完成句子",
+    "22.2": "看图说正在发生或已经发生",
+    "22.3": "用括号中的词语完成句子"
+  };
+
+  const BOOK_WORD_BANKS = {
+    "3.2": ["build", "cook", "go", "have", "stand", "stay", "swim", "work"]
+  };
+
+  function wordBankFor(mistake) {
+    const match = String(mistake.exercise || "").match(/(\d+\.\d+)/);
+    return match ? BOOK_WORD_BANKS[match[1]] || null : null;
+  }
+
+  function questionTypeFor(mistake) {
+    const exercise = String(mistake.exercise || "");
+    if (exercise.startsWith("概念")) return "概念问答";
+    if (exercise.startsWith("自测")) return "综合填空";
+    const match = exercise.match(/(\d+\.\d+)/);
+    if (match && BOOK_EXERCISE_TYPES[match[1]]) return BOOK_EXERCISE_TYPES[match[1]];
+    return inferQuestionType(mistake.prompt);
+  }
+
+  function inferQuestionType(prompt) {
+    const text = String(prompt || "").trim();
+    if (text.startsWith("改错")) return "改错";
+    if (text.includes("写成否定")) return "改写否定句";
+    if (text.includes("看图造句")) return "看图造句";
+    if (text.includes("为什么")) return "概念问答";
+    if (text.includes("按真实情况")) return "按提示造句";
+
+    if (/^\([^)]+\)$/.test(text)) {
+      const parts = text
+        .slice(1, -1)
+        .split("/")
+        .map((part) => part.trim().replace(/[?]/g, "").toLowerCase());
+      const reorderWords = new Set(["why", "how", "when", "where", "what", "are", "is", "am", "usually", "often", "always"]);
+      if (parts.some((part) => reorderWords.has(part))) return "连词成句";
+      return "用所给词造句";
+    }
+
+    if (text.includes("___") && /\([^)]+\)/.test(text)) return "动词填空";
+    if (text.includes("___")) return "填空";
+    return "造句";
+  }
+
+  function normalizeAnswer(value) {
+    return String(value || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/[.,!?;:]+/g, "")
+      .replace(/\s+/g, " ");
+  }
+
+  function answersMatch(draft, correct) {
+    const left = normalizeAnswer(draft);
+    const right = normalizeAnswer(correct);
+    return Boolean(left) && left === right;
+  }
+
   function initUnitFilterSelect() {
     const unitSet = [...new Set(DATA.mistakes.map((m) => m.unit))].sort((a, b) => a - b);
     els.filterUnit.innerHTML =
@@ -719,18 +803,42 @@
         const tagsHtml = m.tags
           .map((t) => `<button type="button" class="tag-chip" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`)
           .join("");
-        const quizCls = state.mistakeQuiz ? "is-quiz-hidden" : "";
+        const questionType = questionTypeFor(m);
+        const wordBank = wordBankFor(m);
+        const wordBankHtml = wordBank
+          ? `<div class="mistake-bank"><span class="mistake-bank-label">用下列动词</span>${wordBank
+              .map((word) => `<span class="mistake-bank-word">${escapeHtml(word)}</span>`)
+              .join("")}</div>`
+          : "";
+        const revealed = state.showAllAnswers || !state.mistakeQuiz || state.revealedMistakes.has(m.id);
+        const quizCls = revealed ? "" : "is-quiz-hidden";
         const hlCls = state.highlightMistakeId === m.id ? "is-highlighted" : "";
+        const draft = state.mistakeDrafts[m.id] || "";
+        const verdict = draft
+          ? answersMatch(draft, m.correctAnswer)
+            ? "和正解一致"
+            : "和正解不一样，对照下面看"
+          : "还没写答案";
 
         return `
-          <article class="mistake-card ${quizCls} ${hlCls}" id="mistake-${escapeHtml(m.id)}">
+          <article class="mistake-card ${quizCls} ${hlCls}" id="mistake-${escapeHtml(m.id)}" data-mistake-id="${escapeHtml(m.id)}">
             <div class="mistake-head">
-              <span class="mistake-loc">${formatUnitLabel(m.unit)} · ${escapeHtml(m.exercise.replace(/\s*#/g, "-"))}</span>
+              <span class="mistake-loc">${formatUnitLabel(m.unit)} · ${escapeHtml(m.exercise.replace(/\s*#/g, "-"))}<span class="qtype-chip">${escapeHtml(questionType)}</span></span>
               <span>${escapeHtml(m.date)}</span>
             </div>
+            ${wordBankHtml}
             <div class="mistake-prompt">${escapeHtml(m.prompt)}</div>
-            <button type="button" class="quiz-reveal-btn">点击显示答案与错因</button>
+            <div class="mistake-write">
+              <label class="mistake-write-label" for="draft-${escapeHtml(m.id)}">先写下你的答案</label>
+              <textarea id="draft-${escapeHtml(m.id)}" class="mistake-draft" data-mistake-id="${escapeHtml(m.id)}" rows="2" placeholder="用英文写一遍，写完再看答案">${escapeHtml(draft)}</textarea>
+              <button type="button" class="quiz-reveal-btn">写好了，看答案</button>
+            </div>
             <div class="mistake-answer-box">
+              <div class="ans-row">
+                <span class="ans-label ans-mine-label">我写的</span>
+                <span class="attempt-text">${escapeHtml(draft || "（未填写）")}</span>
+              </div>
+              <p class="attempt-verdict">${escapeHtml(verdict)}</p>
               <div class="ans-row">
                 <span class="ans-label ans-wrong-label">原答</span>
                 <span class="ans-wrong-text">${escapeHtml(m.userAnswer)}</span>
@@ -958,8 +1066,34 @@
       renderMistakes();
     });
 
+    function answersAreOpen() {
+      return state.showAllAnswers || !state.mistakeQuiz;
+    }
+
+    function syncAllAnswersButton() {
+      const open = answersAreOpen();
+      els.btnToggleAllAnswers.textContent = open ? "关闭全部答案" : "显示全部答案";
+      els.btnToggleAllAnswers.setAttribute("aria-pressed", open ? "true" : "false");
+      els.btnToggleAllAnswers.classList.toggle("is-active", open);
+    }
+
     els.toggleMistakeQuiz.addEventListener("change", () => {
       state.mistakeQuiz = els.toggleMistakeQuiz.checked;
+      if (state.mistakeQuiz) state.showAllAnswers = false;
+      syncAllAnswersButton();
+      renderMistakes();
+    });
+
+    els.btnToggleAllAnswers.addEventListener("click", () => {
+      if (answersAreOpen()) {
+        state.showAllAnswers = false;
+        state.mistakeQuiz = true;
+        els.toggleMistakeQuiz.checked = true;
+        state.revealedMistakes.clear();
+      } else {
+        state.showAllAnswers = true;
+      }
+      syncAllAnswersButton();
       renderMistakes();
     });
 
@@ -974,10 +1108,31 @@
       renderMistakes();
     });
 
+    els.mistakesList.addEventListener("input", (e) => {
+      const draftBox = e.target.closest(".mistake-draft");
+      if (!draftBox) return;
+      state.mistakeDrafts[draftBox.dataset.mistakeId] = draftBox.value;
+    });
+
     els.mistakesList.addEventListener("click", (e) => {
       const revealBtn = e.target.closest(".quiz-reveal-btn");
       if (revealBtn) {
-        revealBtn.closest(".mistake-card").classList.remove("is-quiz-hidden");
+        const card = revealBtn.closest(".mistake-card");
+        const id = card.dataset.mistakeId;
+        const draftBox = card.querySelector(".mistake-draft");
+        const draft = draftBox ? draftBox.value : "";
+        state.mistakeDrafts[id] = draft;
+        state.revealedMistakes.add(id);
+        const mistake = DATA.mistakes.find((item) => item.id === id);
+        const attempt = card.querySelector(".attempt-text");
+        const verdict = card.querySelector(".attempt-verdict");
+        if (attempt) attempt.textContent = draft.trim() || "（未填写）";
+        if (verdict && mistake) {
+          if (!draft.trim()) verdict.textContent = "还没写答案";
+          else if (answersMatch(draft, mistake.correctAnswer)) verdict.textContent = "和正解一致";
+          else verdict.textContent = "和正解不一样，对照下面看";
+        }
+        card.classList.remove("is-quiz-hidden");
         return;
       }
 

@@ -85,9 +85,10 @@
               <select id="filter-unit"></select>
             </label>
             <label class="toggle-wrap">
-              <input type="checkbox" id="toggle-mistake-quiz" />
-              <span>自测模式（隐藏答案与错因）</span>
+              <input type="checkbox" id="toggle-mistake-quiz" checked />
+              <span>先自己写，再看答案</span>
             </label>
+            <button type="button" class="btn-ghost" id="btn-toggle-all-answers" aria-pressed="false">显示全部答案</button>
             <button type="button" class="btn-ghost" id="btn-reset-mistakes">重置筛选</button>
           </div>
           <div class="tag-filter-bar" id="tag-filter-bar"></div>
