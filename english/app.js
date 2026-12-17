@@ -19,10 +19,12 @@
     filterUnit: "all",
     filterUnitsGroup: null,
     filterTag: "all",
+    mistakeSearch: "",
     mistakeQuiz: true,
     showAllAnswers: false,
     mistakeDrafts: {},
     revealedMistakes: new Set(),
+    verbSearch: "",
     verbSort: "count",
     verbQuiz: false,
     highlightMistakeId: null,
@@ -56,6 +58,7 @@
     storyTopicFilters: document.getElementById("story-topic-filters"),
     btnResetStories: document.getElementById("btn-reset-stories"),
     filterUnit: document.getElementById("filter-unit"),
+    mistakeSearch: document.getElementById("mistake-search"),
     tagFilterBar: document.getElementById("tag-filter-bar"),
     tagGuideBox: document.getElementById("tag-guide-box"),
     toggleMistakeQuiz: document.getElementById("toggle-mistake-quiz"),
@@ -63,6 +66,7 @@
     btnResetMistakes: document.getElementById("btn-reset-mistakes"),
     mistakesMeta: document.getElementById("mistakes-meta"),
     mistakesList: document.getElementById("mistakes-list"),
+    verbSearch: document.getElementById("verb-search"),
     verbSort: document.getElementById("verb-sort"),
     toggleVerbQuiz: document.getElementById("toggle-verb-quiz"),
     verbTbody: document.getElementById("verb-tbody")
@@ -802,10 +806,15 @@
   }
 
   function renderMistakes() {
+    const q = state.mistakeSearch.trim().toLowerCase();
     const filtered = DATA.mistakes.filter((m) => {
       if (state.filterUnitsGroup && !state.filterUnitsGroup.includes(m.unit)) return false;
       if (!state.filterUnitsGroup && state.filterUnit !== "all" && String(m.unit) !== state.filterUnit) return false;
       if (state.filterTag !== "all" && !m.tags.includes(state.filterTag)) return false;
+      if (q) {
+        const hay = `${formatUnitLabel(m.unit)} ${m.exercise} ${m.prompt} ${m.userAnswer} ${m.correctAnswer} ${m.reason} ${m.summary || ""} ${(m.tags || []).join(" ")}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
       return true;
     });
 
@@ -891,8 +900,13 @@
   // ===== 4. 过去式 & 过去分词表 =====
   function renderVerbs() {
     const mistakeMap = new Map(DATA.mistakes.map((m) => [m.id, m]));
+    const q = state.verbSearch.trim().toLowerCase();
 
-    const list = [...DATA.verbs].sort((a, b) => {
+    const list = DATA.verbs.filter((v) => {
+      if (!q) return true;
+      const hay = `${v.base} ${v.past} ${v.pp} ${v.meaning} ${v.tip || ""}`.toLowerCase();
+      return hay.includes(q);
+    }).sort((a, b) => {
       if (state.verbSort === "count") {
         const diff = (b.mistakeIds || []).length - (a.mistakeIds || []).length;
         if (diff !== 0) return diff;
@@ -1077,6 +1091,13 @@
       });
     }
 
+    if (els.mistakeSearch) {
+      els.mistakeSearch.addEventListener("input", () => {
+        state.mistakeSearch = els.mistakeSearch.value;
+        renderMistakes();
+      });
+    }
+
     els.filterUnit.addEventListener("change", () => {
       state.filterUnitsGroup = null;
       state.filterUnit = els.filterUnit.value;
@@ -1130,8 +1151,10 @@
       state.filterUnitsGroup = null;
       state.filterUnit = "all";
       state.filterTag = "all";
+      state.mistakeSearch = "";
       state.highlightMistakeId = null;
       els.filterUnit.value = "all";
+      if (els.mistakeSearch) els.mistakeSearch.value = "";
       renderTagFilters();
       renderTagGuide();
       renderMistakes();
@@ -1184,6 +1207,13 @@
         if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     });
+
+    if (els.verbSearch) {
+      els.verbSearch.addEventListener("input", () => {
+        state.verbSearch = els.verbSearch.value;
+        renderVerbs();
+      });
+    }
 
     els.verbSort.addEventListener("change", () => {
       state.verbSort = els.verbSort.value;
