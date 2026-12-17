@@ -505,20 +505,48 @@
               <span class="collapse-caret">${isOpen ? "收起 ▴" : "展开阅读 ▾"}</span>
             </button>
             <div class="collapse-body">
-              <div class="story-box" style="margin:0;">
+              <div class="story-box" style="margin:0;gap:14px;">
                 ${(s.steps || [])
                   .map(
                     (st) => `
                   <div class="story-step">
                     <div class="story-scene">${escapeHtml(st.scene)}</div>
-                    <p class="story-text">${formatRichText(st.text)}</p>
+                    ${st.phenomenon ? `<div class="story-phenomenon">背后的语法现象：${formatRichText(st.phenomenon)}</div>` : ""}
+                    ${st.text ? `<p class="story-text">${formatRichText(st.text)}</p>` : ""}
                     ${
-                      st.tokens
-                        ? `<div class="story-example">
-                             ${renderTokens(st.tokens)}
-                             ${st.zh ? `<div class="story-zh">${escapeHtml(st.zh)}</div>` : ""}
+                      st.points && st.points.length
+                        ? `<div class="story-points">
+                             ${st.points
+                               .map(
+                                 (pt) => `
+                               <div class="story-point">
+                                 <div class="story-point-head">${escapeHtml(pt.label)}</div>
+                                 <div class="story-point-ex">${formatRichText(pt.detail)}</div>
+                               </div>`
+                               )
+                               .join("")}
                            </div>`
                         : ""
+                    }
+                    ${
+                      st.examples && st.examples.length
+                        ? `<div class="story-example">
+                             ${st.examples
+                               .map(
+                                 (ex) => `
+                               <div class="story-ex-row">
+                                 ${renderTokens(ex.tokens)}
+                                 ${ex.zh ? `<div class="story-zh">${escapeHtml(ex.zh)}</div>` : ""}
+                               </div>`
+                               )
+                               .join("")}
+                           </div>`
+                        : st.tokens
+                          ? `<div class="story-example">
+                               ${renderTokens(st.tokens)}
+                               ${st.zh ? `<div class="story-zh">${escapeHtml(st.zh)}</div>` : ""}
+                             </div>`
+                          : ""
                     }
                   </div>`
                   )
@@ -848,7 +876,8 @@
                 <span class="ans-right-text">${escapeHtml(m.correctAnswer)}</span>
               </div>
               ${renderTokens(m.tokens)}
-              <p class="mistake-reason"><strong>错因：</strong>${escapeHtml(m.reason)}</p>
+              <p class="mistake-reason"><strong>解析：</strong>${escapeHtml(m.reason)}</p>
+              ${m.summary ? `<p class="mistake-summary"><strong>语法小结：</strong>${escapeHtml(m.summary)}</p>` : ""}
             </div>
             <div class="mistake-foot">
               <div class="tag-list">${tagsHtml}</div>

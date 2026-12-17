@@ -1,7 +1,7 @@
 window.ENGLISH_DATA = {
   meta: {
     book: "剑桥初级英语语法（Essential Grammar in Use）",
-    lastUpdated: "2026-12-14",
+    lastUpdated: "2026-12-16",
     roleLegend: [
       { key: "s", label: "主干 · 主语" },
       { key: "aux", label: "主干 · be/助动词" },
@@ -170,6 +170,108 @@ window.ENGLISH_DATA = {
   },
 
   mistakeStories: [
+    {
+      id: "story-transform-summary",
+      title: "专题汇总 · 《一套公式打通“疑问句变形 + 动词三态”》（U21–U24 集中错题总串讲）",
+      topics: ["疑问句变形", "动词三态", "be与do", "不规则动词"],
+      tag: "汇总专题：23.1–24.4 集中错题（陈述句变疑问 / be·have·do 搭配 / 不规则动词家族）",
+      steps: [
+        {
+          scene: "第一部分 · 疑问句变形总原则（有 be 提 be，无 be 请 do）",
+          phenomenon: "变疑问句不需要凭语感猜词，唯一标准是「先还原成陈述句」——看陈述句本身自带什么动词系统。",
+          points: [
+            {
+              label: "情况 A：陈述句本身有 be 动词或 have（直接提前）",
+              detail: "陈述句是 **Maria is working today.** / **These houses were built...** / **You were born...**。因为本身已有 be 动词，直接把第一个词提前，绝不用 do/does/did（如 **Is Maria working today?**，[[不能用 Does]]；**When were these houses built?**，[[不能用 have]]；**Where were you born?**）。"
+            },
+            {
+              label: "情况 B：陈述句没有 be 也没有 have，只有实义动词（请出 do/does/did）",
+              detail: "陈述句是 **You went out last night.**。实义动词自己不能提前，必须请出 **Did** 放在主语前，原动词变回原形 → **Did you go out last night?**（[[不能用 Were]]）。"
+            }
+          ],
+          examples: [
+            { tokens: [["Is", "aux"], ["Maria", "s"], ["working", "v"], ["today?", "time"]], zh: "错答 Does → 正解 Is（陈述句是 Maria is working.，已有 be 动词 is）" },
+            { tokens: [["Is", "aux"], ["the sun", "s"], ["shining?", "v"]], zh: "错答 Does → 正解 Is（陈述句是 The sun is shining.，直接把 is 提前）" },
+            { tokens: [["Did", "aux"], ["you", "s"], ["go out", "v"], ["last night?", "time"]], zh: "错答 Were → 正解 Did（陈述句是 You went out.，只有实义动词，请 Did + 原形 go）" },
+            { tokens: [["Where", "wh"], ["were", "aux"], ["you", "s"], ["born?", "v"]], zh: "错答 have → 正解 were（be born 自带 be 动词 → 直接将 were 提前）" },
+            { tokens: [["When", "wh"], ["were", "aux"], ["these houses", "s"], ["built?", "v"]], zh: "错答 have → 正解 were（When 问具体过去时间 + 被动语态，直接提 were）" },
+            { tokens: [["How", "wh"], ["is", "aux"], ["this word", "s"], ["pronounced?", "v"]], zh: "错答 How this word is pronounced? → 直接疑问句必须把 is 提到主语前" }
+          ]
+        },
+        {
+          scene: "第二部分 · 动词后面到底变什么形？（盯住前面的“领路词”）",
+          phenomenon: "同一个动词有原形、-ing、第2栏过去式、第3栏过去分词 4 种样子；用哪一种，完全由它前面的“领路词”和时间线索决定。",
+          points: [
+            {
+              label: "1. do / does / did 后面 → 永远用「动词原形」",
+              detail: "助动词已经替你扛了时态和单复数，后面的实义动词必须脱掉变形（Did you **go** out? / Does she **work**?）。"
+            },
+            {
+              label: "2. be 动词后面 → 「-ing（主动正在做）」或「第 3 栏过去分词（被动）」",
+              detail: "正在进行用 -ing：**Are you enjoying it?**（[[不能写 enjoy]]）；被动语态用第 3 栏：**was stolen / were woken up**（[[不能写 stole / waked]]）。"
+            },
+            {
+              label: "3. have / has 后面 → 永远用「第 3 栏过去分词」",
+              detail: "构成现在完成时必须用第 3 栏：**Have you eaten / seen / ridden / known / run?**（[[不能用第 2 栏 ate / saw / knew]]）。"
+            },
+            {
+              label: "4. 无助动词 + yesterday / last year → 单独用「第 2 栏过去式」",
+              detail: "陈述过去发生的事，直接用第 2 栏：**Yesterday I fell and hurt my leg. / My brother ran last year.**（[[不能写 fallen / hurted / runned]]）。"
+            }
+          ],
+          examples: [
+            { tokens: [["Are", "aux"], ["you", "s"], ["enjoying", "v"], ["it?", "o"]], zh: "错答 enjoy → 正解 enjoying（be + V-ing 构成现在进行时）" },
+            { tokens: [["Have", "aux"], ["you", "s"], ["eaten / seen", "v"], ["it?", "o"]], zh: "错答 ate / saw → 正解 eaten / seen（have + 第 3 栏过去分词）" },
+            { tokens: [["Rosa's bicycle", "s"], ["was", "aux"], ["stolen", "v"], ["last week.", "time"]], zh: "错答 was stole → 正解 was stolen（be 被动后必须用第 3 栏过去分词）" },
+            { tokens: [["We", "s"], ["were", "aux"], ["woken up", "v"], ["by loud music.", "o"]], zh: "错答 waked up → 正解 woken up（wake - woke - woken）" },
+            { tokens: [["Yesterday I", "time"], ["fell and hurt", "v"], ["my leg.", "o"]], zh: "错答 fallen / hurted → 正解 fell / hurt（yesterday 单独作谓语用第 2 栏过去式）" },
+            { tokens: [["My brother", "s"], ["ran", "v"], ["in the marathon", "o"], ["last year.", "time"]], zh: "错答 runned → 正解 ran（last year 用第 2 栏过去式，绝无 runned）" }
+          ]
+        },
+        {
+          scene: "第三部分 · Unit 24 高频错题不规则动词“家族速记”",
+          phenomenon: "不规则动词不是乱变的，同一家族的元音和结尾变化规律高度一致，按声音成串记最快。",
+          points: [
+            {
+              label: "1. i - a - u 家族（过去式变 a，分词变 u）",
+              detail: "**drink → drank → drunk**（[[无 drinken]]）｜ **swim → swam → swum**（[[无 swimmed]]）"
+            },
+            {
+              label: "2. A - B - A 回归家族（分词变回原形）",
+              detail: "**run → ran → run**（[[无 runned]]）｜ **come → came → come**"
+            },
+            {
+              label: "3. A - A - A / A - B - B 同形家族（过去式与分词相同）",
+              detail: "**hurt → hurt → hurt**（[[无 hurted]]）｜ **sit → sat → sat** ｜ **catch → caught → caught** ｜ **understand → understood → understood**"
+            },
+            {
+              label: "4. 双写辅音 + en 家族 & -ew / -own 家族",
+              detail: "**write → wrote → written** ｜ **ride → rode → ridden** ｜ **forget → forgot → forgotten** ｜ **know → knew → known**"
+            }
+          ],
+          examples: [
+            { tokens: [["drink", "v"], ["→ drank", "v"], ["→ drunk", "v"]], zh: "i - a - u 家族（同 swim → swam → swum，无 drinken / swimmed）" },
+            { tokens: [["write", "v"], ["→ wrote", "v"], ["→ written", "v"]], zh: "双写辅音 + en 家族（同 ride → rode → ridden / forget → forgot → forgotten）" },
+            { tokens: [["run", "v"], ["→ ran", "v"], ["→ run", "v"]], zh: "A - B - A 回归家族（同 come → came → come，无 runned）" },
+            { tokens: [["catch", "v"], ["→ caught", "v"], ["→ caught", "v"]], zh: "-aught / -ood 家族（同 understand → understood，无 catched）" },
+            { tokens: [["hurt", "v"], ["→ hurt", "v"], ["→ hurt", "v"]], zh: "A - A - A 不变家族（同 cut / hit，无 hurted）" },
+            { tokens: [["know", "v"], ["→ knew", "v"], ["→ known", "v"]], zh: "-ew / -own 家族（同 blow → blew → blown）" }
+          ]
+        }
+      ],
+      grammarBlocks: [
+        {
+          title: "语法高亮块 1：疑问句变形“唯一开关”",
+          rule: "先看陈述句有没有 be / have：有就提第一个词（Is Maria working? / Have you seen it? / Where were you born?）；没有（只有实义动词）才请 do/does/did（Did you go out?）。",
+          contrast: "✗ Does Maria working? / Were you go out? / Where have you born? → ✓ Is Maria working? / Did you go out? / Where were you born?"
+        },
+        {
+          title: "语法高亮块 2：过去式(第2栏) vs 过去分词(第3栏) 分工铁律",
+          rule: "第 2 栏（fell, ran, swam, stole, saw, ate）只能单独用在“过去发生的事”；只要前面站着 have/has 或 be（被动），必须立刻换成第 3 栏（fallen, run, swum, stolen, seen, eaten）。",
+          contrast: "✗ Have you ate/saw? / was stole / Yesterday I fallen → ✓ Have you eaten/seen? / was stolen / Yesterday I fell"
+        }
+      ]
+    },
     {
       id: "story-be-do",
       title: "故事 1 · 《老友重逢的咖啡馆》：彻底分清 be 和 do，不再把动词叠在一起",
@@ -498,7 +600,8 @@ window.ENGLISH_DATA = {
       userAnswer: "Why you are late?",
       correctAnswer: "Why are you late?",
       tokens: [["Why", "wh"], ["are", "aux"], ["you", "s"], ["late?", "o"]],
-      reason: "直接提问时，be 动词放在主语前面；Why you are late 只能用于间接问句。",
+      reason: "陈述句是 You are late. 句中本身有 be 动词 are，变特殊疑问句要把 are 提到主语 you 前面、Why 放最前 → Why are you late?（不能保留陈述语序 Why you are late?）。",
+      summary: "直接提问的特殊疑问句语序为「疑问词 + be/助动词 + 主语 + 其余部分」；Why you are late 只用于间接问句（如 I don't know why you are late.）。",
       tags: ["疑问句语序"],
       verbs: []
     },
@@ -511,7 +614,8 @@ window.ENGLISH_DATA = {
       userAnswer: "What colour is",
       correctAnswer: "What colour are your new shoes?",
       tokens: [["What colour", "wh"], ["are", "aux"], ["your new shoes?", "s"]],
-      reason: "shoes（鞋子一双）是复数，be 动词用 are。",
+      reason: "陈述句是 Your new shoes are black. 句中本身有 be 动词 are（shoes 为复数），变特殊疑问句把 are 提前 → What colour are your new shoes?。",
+      summary: "陈述句含 be 动词时直接将 be 提前；be 动词单复数由主语决定（shoes 是复数用 are）。",
       tags: ["主谓一致"],
       verbs: []
     },
@@ -524,7 +628,8 @@ window.ENGLISH_DATA = {
       userAnswer: "How much these oranges?",
       correctAnswer: "How much are these oranges?",
       tokens: [["How much", "wh"], ["are", "aux"], ["these oranges?", "s"]],
-      reason: "these oranges 是主语，不能漏掉谓语 be 动词 are。",
+      reason: "陈述句是 These oranges are £1.50 a kilo. 句中本身有 be 动词 are，变特殊疑问句把 are 提到主语 these oranges 前面 → How much are these oranges?（不能省略 are）。",
+      summary: "英语句子不能没有谓语动词；陈述句含 be 动词时，疑问句须将 be 置于主语之前。",
       tags: ["漏掉be动词"],
       verbs: []
     },
@@ -610,7 +715,8 @@ window.ENGLISH_DATA = {
       userAnswer: "看到 your 就想成 you，用 do。",
       correctAnswer: "Does your brother ...? / Does your sister ...?",
       tokens: [["Does", "aux"], ["your sister", "s"], ["work", "v"], ["here?", "o"]],
-      reason: "your 只表示“你的”，真正的主语是 brother/sister（等于 he/she），用 does。",
+      reason: "陈述句是 Your brother/sister works here. 句中没有 be 动词，只有实义动词 works，变疑问句必须请出助动词 does 放到主语前（your 只是“你的”，真正主语是 brother/sister，等于 he/she）→ Does your sister work here?。",
+      summary: "一般现在时陈述句中若只有实义动词（无 be 动词），变疑问句须借助 do / does 置于主语前；第三人称单数用 does，实义动词还原原形。",
       tags: ["主谓一致"],
       verbs: []
     },
@@ -623,7 +729,8 @@ window.ENGLISH_DATA = {
       userAnswer: "以为用 do 就不是第三人称。",
       correctAnswer: "they 是第三人称复数，疑问句用 do。",
       tokens: [["Do", "aux"], ["they", "s"], ["work", "v"], ["here?", "o"]],
-      reason: "用 do 还是 does 看单复数：只有第三人称单数 he/she/it 用 does，I/we/you/they 全用 do。",
+      reason: "陈述句是 They work here. 句中没有 be 动词，只有实义动词 work，主语 they 为第三人称复数，变疑问句须请出助动词 do → Do they work here?。",
+      summary: "一般现在时疑问句用 do 还是 does 取决于主语单复数：第三人称单数（he/she/it）用 does，其余（I/we/you/they）一律用 do。",
       tags: ["主谓一致"],
       verbs: []
     },
@@ -638,7 +745,8 @@ window.ENGLISH_DATA = {
       userAnswer: "are",
       correctAnswer: "What does your sister do?",
       tokens: [["What", "wh"], ["does", "aux"], ["your sister", "s"], ["do?", "v"]],
-      reason: "回答是职业，问职业固定用一般现在时 What does/do ... do?；且 sister 是单数。",
+      reason: "陈述句是 Your sister does (something) / works as a dentist. 句中没有 be 动词，只有实义动词，主语 your sister 为单数，变特殊疑问句请出助动词 does 放主语前、原动词 do 留后面 → What does your sister do?。",
+      summary: "询问职业用一般现在时；陈述句只有实义动词时，疑问句须借助 do / does，不能用 be 动词 are。",
       tags: ["助动词误用", "主谓一致"],
       verbs: []
     },
@@ -651,7 +759,8 @@ window.ENGLISH_DATA = {
       userAnswer: "are",
       correctAnswer: "Where do you come from?",
       tokens: [["Where", "wh"], ["do", "aux"], ["you", "s"], ["come from?", "v"]],
-      reason: "空格后已经是原形动词 come，问家乡用一般现在时助动词 do；are 后面不能直接接原形 come。",
+      reason: "陈述句是 You come from Canada. 句中没有 be 动词，只有实义动词 come，变特殊疑问句必须请出助动词 do 放到主语 you 前面 → Where do you come from?，所以不能用 are。",
+      summary: "一般现在时陈述句中若只有实义动词（无 be 动词或情态动词），变疑问句必须借助助动词 do / does 置于主语前，实义动词保持原形。",
       tags: ["助动词误用"],
       verbs: []
     },
@@ -664,7 +773,8 @@ window.ENGLISH_DATA = {
       userAnswer: "is",
       correctAnswer: "How much does it cost to send a letter to Canada?",
       tokens: [["How much", "wh"], ["does", "aux"], ["it", "s"], ["cost", "v"], ["to send a letter to Canada?", "o"]],
-      reason: "空格后是原形动词 cost，问一般价格用一般现在时；it 用助动词 does。",
+      reason: "陈述句是 It costs (something) to send a letter. 句中没有 be 动词，只有实义动词 costs，变特殊疑问句必须请出助动词 does 放主语 it 前面、costs 还原原形 cost → How much does it cost...?，所以不能用 is。",
+      summary: "一般现在时实义动词的疑问句须借助 do / does（单数主语 it 用 does），不能用 be 动词 is。",
       tags: ["助动词误用"],
       verbs: []
     },
@@ -677,7 +787,8 @@ window.ENGLISH_DATA = {
       userAnswer: "用 go 和 come 的一般现在时。",
       correctAnswer: "I'm going home now. Are you coming with me?",
       tokens: [["I", "s"], ["am", "aux"], ["going", "v"], ["home", "o"], ["now.", "time"]],
-      reason: "now 表示此刻这一次，用现在进行时；Are you coming with me? 表示“你跟我一起走吗”。",
+      reason: "陈述句是 You are coming with me. 句中本身有 be 动词 are（表示此刻即将一起走），变疑问句直接把 are 提到主语 you 前面 → Are you coming with me?。",
+      summary: "陈述句本身含有 be 动词（如现在进行时 are coming）时，变疑问句只需将 be 动词提前，不用 do。",
       tags: ["时态语境"],
       verbs: []
     },
@@ -692,7 +803,8 @@ window.ENGLISH_DATA = {
       userAnswer: "Do",
       correctAnswer: "Does somebody in this room speak Chinese?",
       tokens: [["Does", "aux"], ["somebody", "s"], ["in this room", "o"], ["speak", "v"], ["Chinese?", "o"]],
-      reason: "somebody 是单数（he/she），用 Does；in this room 只是地点修饰，不是主语。",
+      reason: "陈述句是 Somebody in this room speaks Chinese. 句中没有 be 动词，只有实义动词 speaks，主语 somebody 当单数看（in this room 是修饰），变疑问句请出助动词 Does → Does somebody in this room speak Chinese?。",
+      summary: "不定代词 somebody / someone 语法上作第三人称单数处理；实义动词疑问句须用 Does，动词还原原形。",
       tags: ["主谓一致"],
       verbs: []
     },
@@ -705,7 +817,8 @@ window.ENGLISH_DATA = {
       userAnswer: "does come；are going",
       correctAnswer: "Where do your parents come from? Where are they going now?",
       tokens: [["Where", "wh"], ["do", "aux"], ["your parents", "s"], ["come from?", "v"]],
-      reason: "parents 是复数，所以前半句用 do 而不是 does。",
+      reason: "前半句陈述句是 Your parents come from... 句中没有 be 动词，只有实义动词 come，主语 your parents 为复数，变疑问句请出 do → Where do your parents come from?；后半句陈述句是 They are going now. 本身有 be 动词 are，直接提前 → Where are they going now?。",
+      summary: "陈述句只有实义动词时请 do / does（复数用 do）；陈述句含 be 动词（进行时）时直接将 be 提前。",
       tags: ["主谓一致"],
       verbs: []
     },
@@ -718,7 +831,8 @@ window.ENGLISH_DATA = {
       userAnswer: "does do；doesn't working",
       correctAnswer: "What does your sister do? She isn't working at the moment.",
       tokens: [["She", "s"], ["isn't", "wh"], ["working", "v"], ["at the moment.", "time"]],
-      reason: "at the moment 的否定用 isn't working；doesn't 后面只能接动词原形，绝不能接 working。",
+      reason: "前半句问职业，陈述句只有实义动词，用 What does your sister do?；后半句有 at the moment，陈述句是 She isn't working at the moment. 本身含 be 动词 is（进行时），否定直接用 isn't working，不能用 doesn't working。",
+      summary: "一般现在时实义动词的否定/疑问靠 do / does + 动词原形；现在进行时的否定/疑问靠 be 动词 + V-ing。",
       tags: ["助动词误用", "时态语境"],
       verbs: []
     },
@@ -731,7 +845,8 @@ window.ENGLISH_DATA = {
       userAnswer: "Are coming；is wanting",
       correctAnswer: "Is your sister coming with us? She wants to go home now.",
       tokens: [["She", "s"], ["wants", "v"], ["to go home", "o"], ["now.", "time"]],
-      reason: "sister 是单数（she）用 Is；want 是状态动词不用进行时，第三人称直接写 wants。",
+      reason: "前半句陈述句是 Your sister is coming with us. 句中本身有 be 动词 is（your sister 为单数 she），变疑问句直接把 is 提前 → Is your sister coming with us?；后半句 want 是状态动词不用进行时，直接写 wants。",
+      summary: "陈述句含 be 动词时直接将 be 提前，且单数主语（your sister）配 Is；心理状态动词（want/know/like）不用进行时。",
       tags: ["主谓一致", "状态动词"],
       verbs: []
     },
@@ -744,7 +859,8 @@ window.ENGLISH_DATA = {
       userAnswer: "are doing；aren't teaching",
       correctAnswer: "What do they do? They aren't teaching at the moment.",
       tokens: [["What", "wh"], ["do", "aux"], ["they", "s"], ["do?", "v"]],
-      reason: "回答是职业（teachers），前半句问职业要用一般现在时 What do they do?。",
+      reason: "前半句回答是职业（teachers），陈述句是一般现在时（无 be 动词，只有实义动词），变疑问句请出助动词 do → What do they do?；后半句 at the moment 用进行时否定 aren't teaching。",
+      summary: "询问日常职业用一般现在时（借助 do / does）；询问或否定此刻正在进行的动作才用 be + V-ing。",
       tags: ["时态语境"],
       verbs: []
     },
@@ -785,7 +901,8 @@ window.ENGLISH_DATA = {
       userAnswer: "arrived the post；was coming；was having",
       correctAnswer: "What time did the post arrive this morning? It came while I was having breakfast.",
       tokens: [["It", "s"], ["came", "v"], ["while I was having breakfast.", "time"]],
-      reason: "疑问句语序是 did + 主语 + 原形；信到来是短动作，用 came；吃早饭是较长背景，用 was having。",
+      reason: "前半句陈述句是 The post arrived at (time) this morning. 句中没有 be 动词，只有实义动词过去式 arrived，变特殊疑问句必须请出助动词 did 放到主语 the post 前面、arrived 还原原形 arrive → What time did the post arrive this morning?。",
+      summary: "一般过去时的陈述句中若只有实义动词，变疑问句必须借助助动词 did 置于主语前，实义动词还原为原形。",
       tags: ["疑问句语序", "时态语境"],
       verbs: ["come"]
     },
@@ -798,7 +915,8 @@ window.ENGLISH_DATA = {
       userAnswer: "did you drive；stopped；didn't drive",
       correctAnswer: "How fast were you driving when the police stopped you? I wasn't driving very fast.",
       tokens: [["How fast", "wh"], ["were", "aux"], ["you", "s"], ["driving", "v"], ["when the police stopped you?", "time"]],
-      reason: "警察拦住你那一刻，开车是正在进行的背景动作，用 were driving / wasn't driving。",
+      reason: "前半句陈述句是 You were driving fast when the police stopped you. 句中本身有 be 动词 were（过去进行时背景），变特殊疑问句直接把 were 提到主语 you 前面 → How fast were you driving...?，不能用 did。",
+      summary: "陈述句本身含有 be 动词（如过去进行时 were driving）时，变疑问句只需将 be 动词提前，绝不另加 did。",
       tags: ["时态语境"],
       verbs: ["drive"]
     },
@@ -824,7 +942,8 @@ window.ENGLISH_DATA = {
       userAnswer: "did you do",
       correctAnswer: "What were you doing at 2 o'clock this morning?",
       tokens: [["What", "wh"], ["were", "aux"], ["you", "s"], ["doing", "v"], ["at 2 o'clock this morning?", "time"]],
-      reason: "问过去某个具体时刻正在做什么，用过去进行时 were you doing。",
+      reason: "陈述句是 You were doing (something) at 2 o'clock this morning. 句中本身有 be 动词 were（过去某时刻正在进行），变特殊疑问句直接把 were 提到主语 you 前面 → What were you doing at 2 o'clock this morning?。",
+      summary: "询问过去某一具体时刻正在进行的动作使用过去进行时（was/were + V-ing），疑问句直接将 was / were 提前。",
       tags: ["时态语境"],
       verbs: []
     },
@@ -865,7 +984,8 @@ window.ENGLISH_DATA = {
       userAnswer: "Where did you have last night?",
       correctAnswer: "Where were you last night? / Where did you go last night?",
       tokens: [["Where", "wh"], ["were", "aux"], ["you", "s"], ["last night?", "time"]],
-      reason: "have been 里的动词是 be，have 只是助动词；退回一般过去时是 were you。",
+      reason: "原句想问“昨晚你在哪”，陈述句是 You were (somewhere) last night. 句中本身有 be 动词 were（且有过去时间 last night，不能用现在完成时 have been），变疑问句直接把 were 提前 → Where were you last night?（不是 did you have）。",
+      summary: "表示过去的位置或状态时，陈述句含 be 动词 was / were，变疑问句直接提前，绝不用 did；现在完成时不能与 last night 连用。",
       tags: ["助动词误用", "时态冲突"],
       verbs: []
     },
@@ -919,7 +1039,8 @@ window.ENGLISH_DATA = {
       userAnswer: "How this word is pronounced?",
       correctAnswer: "How is this word pronounced?",
       tokens: [["How", "wh"], ["is", "aux"], ["this word", "s"], ["pronounced?", "v"]],
-      reason: "特殊疑问句语序错误：be 动词 is 必须提到主语 this word 前面。",
+      reason: "陈述句是 This word is pronounced like this. 句中本身有 be 动词 is（被动语态），变特殊疑问句要把 is 提到主语 this word 前面、How 放最前 → How is this word pronounced?（不能保留陈述语序 How this word is pronounced?）。",
+      summary: "陈述句含 be 动词（被动语态）时，变特殊疑问句须将 be 提到主语前，语序为「疑问词 + be + 主语 + 过去分词」。",
       tags: ["疑问句语序", "被动语态"],
       verbs: []
     },
@@ -945,7 +1066,8 @@ window.ENGLISH_DATA = {
       userAnswer: "When this bridge was built",
       correctAnswer: "When was this bridge built?",
       tokens: [["When", "wh"], ["was", "aux"], ["this bridge", "s"], ["built?", "v"]],
-      reason: "特殊疑问句语序错误：was 要提前到主语 this bridge 前面，且句末加问号。",
+      reason: "陈述句是 This bridge was built in (year). 句中本身有 be 动词 was（过去被动语态），变特殊疑问句要把 was 提到主语 this bridge 前面、When 放最前 → When was this bridge built?。",
+      summary: "直接提问的特殊疑问句必须将 be 动词提前至主语之前，不能保留陈述语序。",
       tags: ["疑问句语序", "被动语态"],
       verbs: ["build"]
     },
@@ -971,7 +1093,8 @@ window.ENGLISH_DATA = {
       userAnswer: "How these windows were broken",
       correctAnswer: "How were these windows broken?",
       tokens: [["How", "wh"], ["were", "aux"], ["these windows", "s"], ["broken?", "v"]],
-      reason: "特殊疑问句语序错误：were 要提前到主语 these windows 前面。",
+      reason: "陈述句是 These windows were broken like this. 句中本身有 be 动词 were（过去被动语态），变特殊疑问句要把 were 提到主语 these windows 前面、How 放最前 → How were these windows broken?。",
+      summary: "直接提问的特殊疑问句语序为「疑问词 + be + 主语 + 过去分词」，不能保留陈述语序。",
       tags: ["疑问句语序", "被动语态"],
       verbs: ["break"]
     },
@@ -984,7 +1107,8 @@ window.ENGLISH_DATA = {
       userAnswer: "Did you invited to Jon's party last week",
       correctAnswer: "Were you invited to Jon's party last week?",
       tokens: [["Were", "aux"], ["you", "s"], ["invited", "v"], ["to Jon's party", "o"], ["last week?", "time"]],
-      reason: "被动语态疑问句用 be 动词（Were），不能用助动词 Did。",
+      reason: "陈述句是 You were invited to Jon's party last week. 句中本身有 be 动词 were（被动语态），变一般疑问句直接把 were 提到主语 you 前面 → Were you invited to Jon's party last week?，所以不能用 Did。",
+      summary: "被动语态的陈述句本身含有 be 动词，变疑问句只需将 be 提前，绝不能使用助动词 do / does / did。",
       tags: ["助动词误用", "被动语态"],
       verbs: []
     },
@@ -1010,7 +1134,8 @@ window.ENGLISH_DATA = {
       userAnswer: "Why did the letter sent to the wrong address",
       correctAnswer: "Why was the letter sent to the wrong address?",
       tokens: [["Why", "wh"], ["was", "aux"], ["the letter", "s"], ["sent", "v"], ["to the wrong address?", "o"]],
-      reason: "被动语态不能用 did，应改为 was，动词用过去分词 sent。",
+      reason: "陈述句是 The letter was sent to the wrong address. 句中本身有 be 动词 was（被动语态），变特殊疑问句直接把 was 提到主语 the letter 前面 → Why was the letter sent to the wrong address?，所以不能用 did。",
+      summary: "被动语态句中自带 be 动词，疑问句直接将 be 动词提前，不能使用 did。",
       tags: ["助动词误用", "被动语态"],
       verbs: ["send"]
     },
@@ -1036,7 +1161,8 @@ window.ENGLISH_DATA = {
       userAnswer: "How many languages are speaken in Switzerland",
       correctAnswer: "How many languages are spoken in Switzerland?",
       tokens: [["How many languages", "s"], ["are", "aux"], ["spoken", "v"], ["in Switzerland?", "o"]],
-      reason: "speak 的过去分词是 spoken，不是 speaken（speak - spoke - spoken）。",
+      reason: "陈述句是 Many languages are spoken in Switzerland. 句中本身有 be 动词 are（被动语态），但 speak 的过去分词是 spoken，不是 speaken（speak - spoke - spoken）。",
+      summary: "被动语态结构为「be + 过去分词」，疑问句将 be 提前，过去分词仍须使用标准不规则形式。",
       tags: ["不规则动词"],
       verbs: ["speak"]
     },
@@ -1049,7 +1175,8 @@ window.ENGLISH_DATA = {
       userAnswer: "When was the bicycle in invented",
       correctAnswer: "When was the bicycle invented?",
       tokens: [["When", "wh"], ["was", "aux"], ["the bicycle", "s"], ["invented?", "v"]],
-      reason: "只把 was 放到主语前面，invented 留在后面，且不要多写 in。",
+      reason: "陈述句是 The bicycle was invented in (year). 句中本身有 be 动词 was，变特殊疑问句只把 was 提到主语 the bicycle 前面、invented 留在后面 → When was the bicycle invented?（不要多写 in）。",
+      summary: "含「be + 过去分词」的疑问句只将 be 动词提前，过去分词留在主语之后。",
       tags: ["疑问句语序", "拼写与冠词"],
       verbs: []
     },
@@ -1207,7 +1334,8 @@ window.ENGLISH_DATA = {
       userAnswer: "When have they built",
       correctAnswer: "When were they built?",
       tokens: [["When", "wh"], ["were", "aux"], ["they", "s"], ["built?", "v"]],
-      reason: "When 询问具体过去时间点，不能用现在完成时 have；且被动语态须用 be 动词 were。",
+      reason: "陈述句是 They (= these houses) were built in (year). 句中本身有 be 动词 were（被动语态），且 When 询问具体过去时间不能用现在完成时 have，变疑问句把 were 提前 → When were they built?。",
+      summary: "询问具体过去时间（When）不能用现在完成时；被动语态陈述句含 be 动词，疑问句直接将 were 提前。",
       tags: ["时态冲突", "助动词误用"],
       verbs: ["build"]
     },
@@ -1220,7 +1348,8 @@ window.ENGLISH_DATA = {
       userAnswer: "Has been used the computer",
       correctAnswer: "Is the computer being used at the moment?",
       tokens: [["Is", "aux"], ["the computer", "s"], ["being", "aux"], ["used", "v"], ["at the moment?", "time"]],
-      reason: "at the moment（此刻）表示正在进行，用进行时被动；一般疑问句要把 Is 放到主语 the computer 前面。",
+      reason: "陈述句是 The computer is being used at the moment. 句中本身有 be 动词 is（现在进行时被动），变一般疑问句只把第一个词 Is 提到主语 the computer 前面、being used 留在后面 → Is the computer being used at the moment?。",
+      summary: "复合助动词结构（is being done）变疑问句时，只将第一个助动词 be 提前至主语前，其余部分留在主语后。",
       tags: ["时态语境", "疑问句语序"],
       verbs: []
     },
@@ -1233,7 +1362,8 @@ window.ENGLISH_DATA = {
       userAnswer: "What were they being call",
       correctAnswer: "What are they called?",
       tokens: [["What", "wh"], ["are", "aux"], ["they", "s"], ["called?", "v"]],
-      reason: "问“它们叫什么名字”是客观常态，用一般现在时被动 are they called；且 call 要用过去分词 called。",
+      reason: "陈述句是 They are called (something).（问一般名称，用一般现在时被动，句中本身有 be 动词 are），变特殊疑问句把 are 提前、call 用过去分词 called → What are they called?。",
+      summary: "询问客观常态名称用一般现在时被动（are called）；疑问句直接将 be 动词提前至主语前。",
       tags: ["时态语境", "词形变化"],
       verbs: []
     },
@@ -1275,6 +1405,318 @@ window.ENGLISH_DATA = {
       reason: "last week 是明确过去时间用 was damaged；yet 表示至今还没修好且是被动，不能漏掉 been。",
       tags: ["时态冲突", "漏掉be动词"],
       verbs: []
+    },
+
+    // ===== U23 (2026-12-16) =====
+    {
+      id: "u23-23.1-6",
+      unit: 23,
+      exercise: "23.1 #6",
+      date: "2026-12-16",
+      prompt: "___ the sun shining?",
+      userAnswer: "Does",
+      correctAnswer: "Is the sun shining?",
+      tokens: [["Is", "aux"], ["the sun", "s"], ["shining?", "v"]],
+      reason: "陈述句是 The sun is shining. 句中本身有 be 动词 is（现在进行时），变一般疑问句直接把 is 提到主语 the sun 前面 → Is the sun shining?，所以不能用 Does。",
+      summary: "当陈述句本身含有 be 动词（如现在进行时 is shining）时，变疑问句只需将 be 动词提前，绝不额外使用助动词 do / does / did。",
+      tags: ["助动词误用"],
+      verbs: []
+    },
+    {
+      id: "u23-23.1-8",
+      unit: 23,
+      exercise: "23.1 #8",
+      date: "2026-12-16",
+      prompt: "___ Maria working today?",
+      userAnswer: "Does",
+      correctAnswer: "Is Maria working today?",
+      tokens: [["Is", "aux"], ["Maria", "s"], ["working", "v"], ["today?", "time"]],
+      reason: "陈述句是 Maria is working today. 句中本身有 be 动词 is（现在进行时），变一般疑问句直接把 is 提到主语 Maria 前面 → Is Maria working today?，所以不能用 Does。",
+      summary: "当陈述句本身含有 be 动词（如现在进行时 is working）时，变疑问句只需将 be 动词提前，绝不额外使用助动词 do / does / did。",
+      tags: ["助动词误用"],
+      verbs: []
+    },
+    {
+      id: "u23-23.3-2",
+      unit: 23,
+      exercise: "23.3 #2",
+      date: "2026-12-16",
+      prompt: "___ you go out last night?",
+      userAnswer: "Were",
+      correctAnswer: "Did you go out last night?",
+      tokens: [["Did", "aux"], ["you", "s"], ["go out", "v"], ["last night?", "time"]],
+      reason: "陈述句是 You went out last night. 句中没有 be 动词，只有实义动词过去式 went，变一般疑问句必须请出助动词 Did 放到主语 you 前面、went 还原原形 go → Did you go out last night?，所以不能用 Were。",
+      summary: "一般过去时的陈述句中若只有实义动词（无 be 动词），变疑问句必须借助助动词 did 置于主语前，实义动词还原为原形。",
+      tags: ["助动词误用"],
+      verbs: []
+    },
+    {
+      id: "u23-23.3-4",
+      unit: 23,
+      exercise: "23.3 #4",
+      date: "2026-12-16",
+      prompt: "Where ___ your mother born?",
+      userAnswer: "were",
+      correctAnswer: "Where was your mother born?",
+      tokens: [["Where", "wh"], ["was", "aux"], ["your mother", "s"], ["born?", "v"]],
+      reason: "陈述句是 Your mother was born in (place). 句中本身有 be 动词 was（your mother 为单数 she），变特殊疑问句直接把 was 提前 → Where was your mother born?。",
+      summary: "陈述句含 be 动词时直接将 be 提前；be 动词单复数须与主语（your mother → 单数）保持一致。",
+      tags: ["主谓一致"],
+      verbs: []
+    },
+    {
+      id: "u23-23.3-7",
+      unit: 23,
+      exercise: "23.3 #7",
+      date: "2026-12-16",
+      prompt: "When ___ these houses built?",
+      userAnswer: "have",
+      correctAnswer: "When were these houses built?",
+      tokens: [["When", "wh"], ["were", "aux"], ["these houses", "s"], ["built?", "v"]],
+      reason: "陈述句是 These houses were built in (year). 句中本身有 be 动词 were（过去被动语态，且 When 不能配现在完成时 have），变特殊疑问句把 were 提前 → When were these houses built?。",
+      summary: "询问具体过去时间（When）不用现在完成时；被动语态陈述句含 be 动词，疑问句直接将 were 提前。",
+      tags: ["时态冲突", "助动词误用"],
+      verbs: ["build"]
+    },
+    {
+      id: "u23-23.4-5",
+      unit: 23,
+      exercise: "23.4 #5",
+      date: "2026-12-16",
+      prompt: "Where ___ you born?",
+      userAnswer: "have",
+      correctAnswer: "Where were you born?",
+      tokens: [["Where", "wh"], ["were", "aux"], ["you", "s"], ["born?", "v"]],
+      reason: "陈述句是 You were born in (place). 句中本身有 be 动词 were（be born 固定为被动结构），变特殊疑问句直接把 were 提前 → Where were you born?，不能用 have。",
+      summary: "be born 为被动结构，陈述句自带 be 动词 was / were，变疑问句直接将 be 提前。",
+      tags: ["助动词误用", "被动语态"],
+      verbs: []
+    },
+    {
+      id: "u23-23.4-7",
+      unit: 23,
+      exercise: "23.4 #7",
+      date: "2026-12-16",
+      prompt: "Glass ___ made from sand.",
+      userAnswer: "has",
+      correctAnswer: "Glass is made from sand.",
+      tokens: [["Glass", "s"], ["is", "aux"], ["made", "v"], ["from sand.", "o"]],
+      reason: "“玻璃由沙子制成”是一般客观事实，用一般现在时被动 is made（Glass 不可数当单数），不能用 has。",
+      tags: ["助动词误用", "被动语态"],
+      verbs: ["make"]
+    },
+    {
+      id: "u23-23.5-3",
+      unit: 23,
+      exercise: "23.5 #3",
+      date: "2026-12-16",
+      prompt: "Where are the chocolates? Have you ___ them all?",
+      userAnswer: "ate",
+      correctAnswer: "Have you eaten them all?",
+      tokens: [["Have", "aux"], ["you", "s"], ["eaten", "v"], ["them all?", "o"]],
+      reason: "陈述句是 You have eaten them all. 句中本身有助动词 have（现在完成时），变一般疑问句把 Have 提前，但动词要用过去分词 eaten（eat - ate - eaten），不能用过去式 ate。",
+      summary: "现在完成时结构为「have/has + 过去分词」，变疑问句将 have / has 提前，过去分词保持不变。",
+      tags: ["不规则动词"],
+      verbs: ["eat"]
+    },
+    {
+      id: "u23-23.5-4",
+      unit: 23,
+      exercise: "23.5 #4",
+      date: "2026-12-16",
+      prompt: "How is your new job? Are you ___ it?",
+      userAnswer: "enjoy",
+      correctAnswer: "Are you enjoying it?",
+      tokens: [["Are", "aux"], ["you", "s"], ["enjoying", "v"], ["it?", "o"]],
+      reason: "陈述句是 You are enjoying it. 句中本身有 be 动词 are（现在进行时），变一般疑问句把 Are 提前，但后面的动词须用 V-ing（enjoying），不能用原形 enjoy。",
+      summary: "现在进行时结构为「be + V-ing」，变疑问句将 be 提前，动词仍保持 -ing 形式。",
+      tags: ["词形变化"],
+      verbs: []
+    },
+
+    // ===== U24 (2026-12-16) =====
+    {
+      id: "u24-24.1-8",
+      unit: 24,
+      exercise: "24.1 #8",
+      date: "2026-12-16",
+      prompt: "写出动词的过去式与过去分词：sit",
+      userAnswer: "sit / sit",
+      correctAnswer: "sat / sat",
+      tokens: [["sit", "v"], ["→ sat", "v"], ["→ sat", "v"]],
+      reason: "sit 是不规则动词，过去式与过去分词均为 sat（sit - sat - sat）。",
+      tags: ["不规则动词"],
+      verbs: ["sit"]
+    },
+    {
+      id: "u24-24.1-13",
+      unit: 24,
+      exercise: "24.1 #13",
+      date: "2026-12-16",
+      prompt: "写出动词的过去式与过去分词：catch",
+      userAnswer: "catched",
+      correctAnswer: "caught / caught",
+      tokens: [["catch", "v"], ["→ caught", "v"], ["→ caught", "v"]],
+      reason: "catch 是不规则动词，不能直接加 -ed，过去式与过去分词为 caught。",
+      tags: ["不规则动词"],
+      verbs: ["catch"]
+    },
+    {
+      id: "u24-24.1-15",
+      unit: 24,
+      exercise: "24.1 #15",
+      date: "2026-12-16",
+      prompt: "写出动词的过去式与过去分词：understand",
+      userAnswer: "understand",
+      correctAnswer: "understood / understood",
+      tokens: [["understand", "v"], ["→ understood", "v"], ["→ understood", "v"]],
+      reason: "understand 跟着 stand 变：stand → stood，所以是 understood。",
+      tags: ["不规则动词"],
+      verbs: ["understand"]
+    },
+    {
+      id: "u24-24.2-4",
+      unit: 24,
+      exercise: "24.2 #4",
+      date: "2026-12-16",
+      prompt: "写出动词的过去式与过去分词：drink",
+      userAnswer: "drunk / drinken",
+      correctAnswer: "drank / drunk",
+      tokens: [["drink", "v"], ["→ drank", "v"], ["→ drunk", "v"]],
+      reason: "记住 i-a-u 规律：drink → drank（过去式）→ drunk（过去分词），没有 drinken。",
+      tags: ["不规则动词"],
+      verbs: ["drink"]
+    },
+    {
+      id: "u24-24.2-7",
+      unit: 24,
+      exercise: "24.2 #7",
+      date: "2026-12-16",
+      prompt: "写出动词的过去式与过去分词：write",
+      userAnswer: "wrate / writen",
+      correctAnswer: "wrote / written",
+      tokens: [["write", "v"], ["→ wrote", "v"], ["→ written", "v"]],
+      reason: "过去式是 wrote（不是 wrate）；过去分词要双写 t 写成 written（不是 writen）。",
+      tags: ["不规则动词", "拼写与冠词"],
+      verbs: ["write"]
+    },
+    {
+      id: "u24-24.2-14",
+      unit: 24,
+      exercise: "24.2 #14",
+      date: "2026-12-16",
+      prompt: "写出动词的过去式与过去分词：forget",
+      userAnswer: "forgot / forgoten",
+      correctAnswer: "forgot / forgotten",
+      tokens: [["forget", "v"], ["→ forgot", "v"], ["→ forgotten", "v"]],
+      reason: "过去分词 forgotten 要双写 t（同 get → got → gotten）。",
+      tags: ["不规则动词", "拼写与冠词"],
+      verbs: ["forget"]
+    },
+    {
+      id: "u24-24.3-6",
+      unit: 24,
+      exercise: "24.3 #6",
+      date: "2026-12-16",
+      prompt: "I've lost my bag. Have you ___ it? (see)",
+      userAnswer: "saw",
+      correctAnswer: "Have you seen it?",
+      tokens: [["Have", "aux"], ["you", "s"], ["seen", "v"], ["it?", "o"]],
+      reason: "陈述句是 You have seen it. 句中本身有助动词 have（现在完成时），变一般疑问句把 Have 提前，但动词须用过去分词 seen（see - saw - seen），不能用过去式 saw。",
+      summary: "现在完成时结构为「have/has + 过去分词」，变疑问句将 have / has 提前，动词必须用第 3 栏过去分词。",
+      tags: ["不规则动词"],
+      verbs: ["see"]
+    },
+    {
+      id: "u24-24.3-7",
+      unit: 24,
+      exercise: "24.3 #7",
+      date: "2026-12-16",
+      prompt: "Rosa's bicycle was ___ last week. (steal)",
+      userAnswer: "stole",
+      correctAnswer: "Rosa's bicycle was stolen last week.",
+      tokens: [["Rosa's bicycle", "s"], ["was", "aux"], ["stolen", "v"], ["last week.", "time"]],
+      reason: "被动语态 was + 过去分词，用 stolen（stole 是过去式）。",
+      tags: ["不规则动词", "被动语态"],
+      verbs: ["steal"]
+    },
+    {
+      id: "u24-24.3-12",
+      unit: 24,
+      exercise: "24.3 #12",
+      date: "2026-12-16",
+      prompt: "I've never ___ a horse. (ride)",
+      userAnswer: "rade",
+      correctAnswer: "I've never ridden a horse.",
+      tokens: [["I", "s"], ["'ve never", "wh"], ["ridden", "v"], ["a horse.", "o"]],
+      reason: "ride - rode - ridden，完成时用过去分词 ridden（注意双写 d，没有 rade）。",
+      tags: ["不规则动词"],
+      verbs: ["ride"]
+    },
+    {
+      id: "u24-24.3-13",
+      unit: 24,
+      exercise: "24.3 #13",
+      date: "2026-12-16",
+      prompt: "Julia is a good friend of mine. I've ___ her for a long time. (know)",
+      userAnswer: "knew",
+      correctAnswer: "I've known her for a long time.",
+      tokens: [["I", "s"], ["'ve", "aux"], ["known", "v"], ["her", "o"], ["for a long time.", "time"]],
+      reason: "I've = I have，完成时用过去分词 known（knew 是过去式）。",
+      tags: ["不规则动词"],
+      verbs: ["know"]
+    },
+    {
+      id: "u24-24.3-14",
+      unit: 24,
+      exercise: "24.3 #14",
+      date: "2026-12-16",
+      prompt: "Yesterday I ___ and ___ my leg. (fall / hurt)",
+      userAnswer: "fallen；hurted",
+      correctAnswer: "Yesterday I fell and hurt my leg.",
+      tokens: [["Yesterday", "time"], ["I", "s"], ["fell and hurt", "v"], ["my leg.", "o"]],
+      reason: "Yesterday 是一般过去时，fall 的过去式是 fell（fallen 是分词）；hurt 三形同形，过去式还是 hurt（没有 hurted）。",
+      tags: ["不规则动词"],
+      verbs: ["fall", "hurt"]
+    },
+    {
+      id: "u24-24.3-15",
+      unit: 24,
+      exercise: "24.3 #15",
+      date: "2026-12-16",
+      prompt: "My brother ___ in the London Marathon last year. Have you ever ___ in a marathon? (run / run)",
+      userAnswer: "runned；runned",
+      correctAnswer: "My brother ran ... last year. Have you ever run ...?",
+      tokens: [["My brother", "s"], ["ran", "v"], ["last year.", "time"], ["｜ Have you ever", "o"], ["run?", "v"]],
+      reason: "run 是不规则动词（run - ran - run），没有 runned：last year 用过去式 ran，Have you ever 用过去分词 run。",
+      tags: ["不规则动词"],
+      verbs: ["run"]
+    },
+    {
+      id: "u24-24.4-5",
+      unit: 24,
+      exercise: "24.4 #5",
+      date: "2026-12-16",
+      prompt: "We were ___ by loud music in the middle of the night.",
+      userAnswer: "waked up",
+      correctAnswer: "We were woken up by loud music in the middle of the night.",
+      tokens: [["We", "s"], ["were", "aux"], ["woken up", "v"], ["by loud music.", "o"]],
+      reason: "wake 是不规则动词（wake - woke - woken），被动语态用过去分词 woken up。",
+      tags: ["不规则动词", "被动语态"],
+      verbs: ["wake"]
+    },
+    {
+      id: "u24-24.4-6",
+      unit: 24,
+      exercise: "24.4 #6",
+      date: "2026-12-16",
+      prompt: "Stephanie jumped into the river and ___ to the other side.",
+      userAnswer: "swimmed",
+      correctAnswer: "Stephanie jumped into the river and swam to the other side.",
+      tokens: [["Stephanie", "s"], ["jumped ... and", "o"], ["swam", "v"], ["to the other side.", "o"]],
+      reason: "swim 是不规则动词（swim - swam - swum），没有 swimmed，一般过去时用 swam。",
+      tags: ["不规则动词"],
+      verbs: ["swim"]
     }
   ],
 
@@ -1285,7 +1727,7 @@ window.ENGLISH_DATA = {
       pp: "stolen",
       meaning: "偷；窃取",
       tip: "过去式变 o，分词加 -n",
-      mistakeIds: ["u21-21.1-10", "u22-22.3-9a"]
+      mistakeIds: ["u21-21.1-10", "u22-22.3-9a", "u24-24.3-7"]
     },
     {
       base: "build",
@@ -1293,7 +1735,7 @@ window.ENGLISH_DATA = {
       pp: "built",
       meaning: "建造",
       tip: "d 变 t，过去式与分词同形",
-      mistakeIds: ["u21-21.1-12", "u22-22.3-6"]
+      mistakeIds: ["u21-21.1-12", "u22-22.3-6", "u23-23.3-7"]
     },
     {
       base: "make",
@@ -1301,15 +1743,15 @@ window.ENGLISH_DATA = {
       pp: "made",
       meaning: "制造；制作",
       tip: "k 变 d，过去式与分词同形",
-      mistakeIds: ["u21-21.3-3", "u22-22.3-5"]
+      mistakeIds: ["u21-21.3-3", "u22-22.3-5", "u23-23.4-7"]
     },
     {
       base: "wake",
       past: "woke",
       pp: "woken",
       meaning: "醒来；唤醒",
-      tip: "不是 waken，而是 woke / woken",
-      mistakeIds: ["u21-21.1-13"]
+      tip: "不是 waken/waked，而是 woke / woken",
+      mistakeIds: ["u21-21.1-13", "u24-24.4-5"]
     },
     {
       base: "break",
@@ -1406,6 +1848,118 @@ window.ENGLISH_DATA = {
       meaning: "吹；刮风",
       tip: "过去式变 ew，分词加 -n",
       mistakeIds: ["u22-22.3-9b"]
+    },
+    {
+      base: "eat",
+      past: "ate",
+      pp: "eaten",
+      meaning: "吃",
+      tip: "ate（过去式）｜ eaten（分词，配 have/be）",
+      mistakeIds: ["u23-23.5-3"]
+    },
+    {
+      base: "sit",
+      past: "sat",
+      pp: "sat",
+      meaning: "坐",
+      tip: "i 变 a，过去式与分词同为 sat",
+      mistakeIds: ["u24-24.1-8"]
+    },
+    {
+      base: "catch",
+      past: "caught",
+      pp: "caught",
+      meaning: "抓住；赶上",
+      tip: "不写 catched，与 teach → taught 同族",
+      mistakeIds: ["u24-24.1-13"]
+    },
+    {
+      base: "understand",
+      past: "understood",
+      pp: "understood",
+      meaning: "理解；明白",
+      tip: "跟着 stand 变：stood → understood",
+      mistakeIds: ["u24-24.1-15"]
+    },
+    {
+      base: "drink",
+      past: "drank",
+      pp: "drunk",
+      meaning: "喝",
+      tip: "i - a - u 变化（drink / drank / drunk）",
+      mistakeIds: ["u24-24.2-4"]
+    },
+    {
+      base: "write",
+      past: "wrote",
+      pp: "written",
+      meaning: "写",
+      tip: "过去式 wrote，分词双写 t → written",
+      mistakeIds: ["u24-24.2-7"]
+    },
+    {
+      base: "forget",
+      past: "forgot",
+      pp: "forgotten",
+      meaning: "忘记",
+      tip: "分词双写 t → forgotten",
+      mistakeIds: ["u24-24.2-14"]
+    },
+    {
+      base: "see",
+      past: "saw",
+      pp: "seen",
+      meaning: "看见",
+      tip: "saw（过去式）｜ seen（分词，配 have/be）",
+      mistakeIds: ["u24-24.3-6"]
+    },
+    {
+      base: "ride",
+      past: "rode",
+      pp: "ridden",
+      meaning: "骑（马/车）",
+      tip: "同 write：rode → ridden（双写 d）",
+      mistakeIds: ["u24-24.3-12"]
+    },
+    {
+      base: "know",
+      past: "knew",
+      pp: "known",
+      meaning: "知道；认识",
+      tip: "过去式变 ew，分词加 -n（同 blow）",
+      mistakeIds: ["u24-24.3-13"]
+    },
+    {
+      base: "fall",
+      past: "fell",
+      pp: "fallen",
+      meaning: "跌倒；落下",
+      tip: "过去式 fell，分词 fallen（配 have/be）",
+      mistakeIds: ["u24-24.3-14"]
+    },
+    {
+      base: "hurt",
+      past: "hurt",
+      pp: "hurt",
+      meaning: "伤害；弄疼",
+      tip: "三形完全一致，绝不写 hurted",
+      mistakeIds: ["u24-24.3-14"]
+    },
+    {
+      base: "run",
+      past: "ran",
+      pp: "run",
+      meaning: "跑",
+      tip: "A-B-A：过去式 ran，分词变回 run（无 runned）",
+      mistakeIds: ["u24-24.3-15"]
+    },
+    {
+      base: "swim",
+      past: "swam",
+      pp: "swum",
+      meaning: "游泳",
+      tip: "i - a - u 变化（swim / swam / swum，无 swimmed）",
+      mistakeIds: ["u24-24.4-6"]
     }
   ]
 };

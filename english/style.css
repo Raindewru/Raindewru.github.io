@@ -330,9 +330,51 @@ body {
 
 .story-step {
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
+  border-radius: 12px;
+  padding: 16px 18px;
   background: #fafbfc;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.story-phenomenon {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #eff6ff;
+  border-left: 4px solid var(--primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e3a8a;
+  line-height: 1.65;
+}
+
+.story-points {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.story-point {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.story-point-head {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.story-point-ex {
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.6;
 }
 
 .story-scene {
@@ -374,7 +416,18 @@ body {
   border-left: 3px solid var(--primary);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
+}
+
+.story-ex-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.story-ex-row + .story-ex-row {
+  padding-top: 8px;
+  border-top: 1px dashed #e2e8f0;
 }
 
 /* Comprehensive Visual Skill Tree (Mindmap Tree) */
@@ -1569,6 +1622,16 @@ body {
   color: #334155;
   background: #fffbeb;
   border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.mistake-summary {
+  margin: 0;
+  font-size: 13px;
+  color: #1e3a8a;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
   border-radius: 8px;
   padding: 8px 10px;
 }

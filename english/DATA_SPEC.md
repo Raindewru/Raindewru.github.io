@@ -151,6 +151,7 @@ tagGuides: {
   correctAnswer: "My phone was stolen a few days ago.",
   tokens: [["My phone", "s"], ["was", "aux"], ["stolen", "v"], ["a few days ago.", "time"]],
   reason: "被动语态必须用过去分词 stolen，stole 是过去式。",
+  summary: "可选（疑问句错题必填）：严格语法小结，说明为何用 be 提前或用 do/does/did。",
   tags: ["不规则动词", "被动语态"],
   verbs: ["steal"]
 }
